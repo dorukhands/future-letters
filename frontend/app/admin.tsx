@@ -143,6 +143,20 @@ export default function Admin() {
     }
   };
 
+  const toggleLock = async (c: CapsuleFull) => {
+    setBusy(true);
+    try {
+      const next = !c.force_unlocked;
+      await adminUpdate(c.id, { force_unlocked: next });
+      showToast(next ? "Unlocked 🔓" : "Re-locked 🔒");
+      load();
+    } catch (e: any) {
+      showToast(e?.message || "Error");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   if (checking) {
     return (
       <SafeAreaView style={styles.root}>
@@ -209,14 +223,37 @@ export default function Admin() {
         {busy && <ActivityIndicator color={colors.gold} style={{ marginTop: 16 }} />}
 
         <View style={{ gap: 12, marginTop: 16 }}>
-          {items.map((c) => (
+          {items.map((c) => {
+            const dateLocked = c.type === "date" && c.unlock_date
+              ? new Date(c.unlock_date).getTime() > Date.now()
+              : false;
+            const effectivelyLocked = dateLocked && !c.force_unlocked;
+            return (
             <View key={c.id} style={styles.adminItem} testID={`admin-item-${c.id}`}>
-              <Text style={styles.itemKind}>
-                {c.type === "date" ? (c.unlock_date?.slice(0, 10) ?? "?") : "HIDDEN"}
-              </Text>
+              <View style={styles.itemTopRow}>
+                <Text style={styles.itemKind}>
+                  {c.type === "date" ? (c.unlock_date?.slice(0, 10) ?? "?") : "HIDDEN"}
+                </Text>
+                {c.type === "date" && (
+                  <Text style={[styles.itemBadge, effectivelyLocked ? styles.badgeLocked : styles.badgeOpen]}>
+                    {effectivelyLocked ? "🔒 LOCKED" : (c.force_unlocked ? "🔓 FORCED" : "🔓 OPEN")}
+                  </Text>
+                )}
+              </View>
               <Text style={styles.itemTitle} numberOfLines={2}>{c.title}</Text>
               <Text style={styles.itemBody} numberOfLines={2}>{c.body}</Text>
               <View style={styles.itemActions}>
+                {c.type === "date" && (
+                  <Pressable
+                    testID={`toggle-lock-${c.id}`}
+                    onPress={() => toggleLock(c)}
+                    style={[styles.itemBtn, { borderColor: colors.gold }]}
+                  >
+                    <Text style={[styles.itemBtnText, { color: colors.gold }]}>
+                      {c.force_unlocked ? "Re-lock" : "Unlock now"}
+                    </Text>
+                  </Pressable>
+                )}
                 <Pressable
                   testID={`edit-${c.id}`}
                   onPress={() => setEditing(c)}
@@ -233,7 +270,8 @@ export default function Admin() {
                 </Pressable>
               </View>
             </View>
-          ))}
+            );
+          })}
         </View>
       </ScrollView>
 
@@ -421,10 +459,21 @@ const styles = StyleSheet.create({
     padding: 14,
     gap: 6,
   },
+  itemTopRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  itemBadge: {
+    fontSize: 10,
+    letterSpacing: 1.5,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
+    overflow: "hidden",
+  },
+  badgeLocked: { color: colors.textMuted, backgroundColor: "#1a1a1a" },
+  badgeOpen: { color: colors.gold, backgroundColor: colors.goldGlow },
   itemKind: { color: colors.gold, fontSize: 11, letterSpacing: 2, textTransform: "uppercase" },
   itemTitle: { color: colors.text, fontFamily: fonts.serif, fontSize: 17 },
   itemBody: { color: colors.textDim, fontSize: 13, lineHeight: 18 },
-  itemActions: { flexDirection: "row", gap: 8, marginTop: 8 },
+  itemActions: { flexDirection: "row", gap: 8, marginTop: 8, flexWrap: "wrap" },
   itemBtn: {
     paddingHorizontal: 14,
     paddingVertical: 8,

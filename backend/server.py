@@ -39,6 +39,7 @@ class CapsuleBase(BaseModel):
     unlock_date: Optional[str] = None  # ISO date for type=date
     trigger_label: Optional[str] = None  # for type=hidden ("Sadece çok mutluysan aç")
     order: int = 0
+    force_unlocked: bool = False  # admin override — unlock regardless of date
 
 
 class Capsule(CapsuleBase):
@@ -59,6 +60,7 @@ class CapsuleUpdate(BaseModel):
     unlock_date: Optional[str] = None
     trigger_label: Optional[str] = None
     order: Optional[int] = None
+    force_unlocked: Optional[bool] = None
 
 
 class AdminLogin(BaseModel):
@@ -80,6 +82,8 @@ class CapsulePublic(BaseModel):
 
 # ----- Helpers -----
 def _is_unlocked(c: dict) -> bool:
+    if c.get("force_unlocked"):
+        return True
     if c.get("type") == "hidden":
         return True  # the user self-triggers
     iso = c.get("unlock_date")
@@ -172,6 +176,10 @@ async def admin_update(
 ):
     require_admin(authorization)
     updates = {k: v for k, v in payload.model_dump().items() if v is not None}
+    # `force_unlocked` can be explicitly False; treat False as a valid update
+    raw = payload.model_dump(exclude_unset=True)
+    if "force_unlocked" in raw:
+        updates["force_unlocked"] = raw["force_unlocked"]
     if not updates:
         doc = await db.capsules.find_one({"id": capsule_id}, {"_id": 0})
         if not doc:

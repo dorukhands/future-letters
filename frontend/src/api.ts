@@ -18,6 +18,7 @@ export type Capsule = {
 export type CapsuleFull = Capsule & {
   body: string;
   video_base64?: string | null;
+  force_unlocked?: boolean;
   created_at?: string;
 };
 
