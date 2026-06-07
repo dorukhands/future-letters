@@ -23,14 +23,14 @@ export type CapsuleFull = Capsule & {
 
 export async function listCapsules(): Promise<Capsule[]> {
   const res = await fetch(`${BASE}/api/capsules`);
-  if (!res.ok) throw new Error("Kapsüller yüklenemedi");
+  if (!res.ok) throw new Error("Couldn't load capsules");
   return res.json();
 }
 
 export async function getCapsule(id: string): Promise<CapsuleFull> {
   const res = await fetch(`${BASE}/api/capsules/${id}`);
-  if (res.status === 423) throw new Error("Bu kapsülün zamanı henüz gelmedi");
-  if (!res.ok) throw new Error("Kapsül açılamadı");
+  if (res.status === 423) throw new Error("It's not time yet");
+  if (!res.ok) throw new Error("Couldn't open capsule");
   return res.json();
 }
 
@@ -47,7 +47,7 @@ export async function adminLogin(password: string): Promise<string> {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ password }),
   });
-  if (!res.ok) throw new Error("Şifre hatalı");
+  if (!res.ok) throw new Error("Wrong password");
   const j = await res.json();
   await storage.secureSet(TOKEN_KEY, j.token);
   return j.token;
@@ -69,7 +69,7 @@ export async function adminListCapsules(): Promise<CapsuleFull[]> {
   const res = await fetch(`${BASE}/api/admin/capsules`, {
     headers: await authHeaders(),
   });
-  if (!res.ok) throw new Error("Liste alınamadı");
+  if (!res.ok) throw new Error("Couldn't load list");
   return res.json();
 }
 
@@ -79,7 +79,7 @@ export async function adminCreate(payload: Partial<CapsuleFull>): Promise<Capsul
     headers: await authHeaders(),
     body: JSON.stringify(payload),
   });
-  if (!res.ok) throw new Error("Eklenemedi");
+  if (!res.ok) throw new Error("Couldn't create");
   return res.json();
 }
 
@@ -89,7 +89,7 @@ export async function adminUpdate(id: string, payload: Partial<CapsuleFull>): Pr
     headers: await authHeaders(),
     body: JSON.stringify(payload),
   });
-  if (!res.ok) throw new Error("Güncellenemedi");
+  if (!res.ok) throw new Error("Couldn't update");
   return res.json();
 }
 
@@ -98,5 +98,5 @@ export async function adminDelete(id: string): Promise<void> {
     method: "DELETE",
     headers: await authHeaders(),
   });
-  if (!res.ok) throw new Error("Silinemedi");
+  if (!res.ok) throw new Error("Couldn't delete");
 }

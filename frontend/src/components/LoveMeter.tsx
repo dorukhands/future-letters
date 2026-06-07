@@ -1,4 +1,4 @@
-// Love Meter mini-game — Darya holds the button, the meter climbs to 100%
+// Love Meter mini-game — hold the button, watch the meter rise to 100%
 import { useEffect, useRef, useState } from "react";
 import { View, Text, StyleSheet, Pressable, Animated } from "react-native";
 import { colors, fonts } from "@/src/theme";
@@ -25,9 +25,9 @@ export default function LoveMeter() {
 
   return (
     <View style={styles.box} testID="love-meter">
-      <Text style={styles.label}>Mini Oyun — Sevgi Ölçer</Text>
+      <Text style={styles.label}>Mini Game — Love Meter</Text>
       <Text style={styles.instr}>
-        {done ? "%100. Tam olarak böyle seviyorum seni." : "Aşağıdaki butonu basılı tut. Ne kadar dayanırsan o kadar."}
+        {done ? "100%. That's exactly how much I love you." : "Press and hold the button below. The longer you hold, the more it rises."}
       </Text>
 
       <View style={styles.barBg}>
@@ -51,7 +51,7 @@ export default function LoveMeter() {
         onPressOut={() => (heldRef.current = false)}
         style={({ pressed }) => [styles.btn, pressed && styles.btnDown]}
       >
-        <Text style={styles.btnText}>{done ? "Tamam ❤" : "Basılı tut"}</Text>
+        <Text style={styles.btnText}>{done ? "Done ❤" : "Hold"}</Text>
       </Pressable>
     </View>
   );

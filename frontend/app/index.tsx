@@ -1,4 +1,4 @@
-// Splash / Welcome — cinematic intro for Darya
+// Splash / Welcome — cinematic intro
 import { useEffect, useRef } from "react";
 import { View, Text, StyleSheet, Pressable, Animated, Easing } from "react-native";
 import { useRouter } from "expo-router";
@@ -42,13 +42,13 @@ export default function Index() {
 
         <View style={styles.textWrap}>
           <Animated.Text style={[styles.line, { opacity: line1 }]} testID="greeting-line-1">
-            Merhaba Darya.
+            Hello Darya.
           </Animated.Text>
           <Animated.Text style={[styles.line, { opacity: line2 }]} testID="greeting-line-2">
-            Bu uygulamayı sana doğum günün için hazırladım.
+            I built this for your birthday.
           </Animated.Text>
           <Animated.Text style={[styles.lineDim, { opacity: line3 }]} testID="greeting-line-3">
-            Ama aslında bu bir hediyeden çok,{"\n"}geleceğe bıraktığım küçük parçalar.
+            But honestly, more than a gift,{"\n"}these are little pieces I left for the future.
           </Animated.Text>
         </View>
 
@@ -58,19 +58,10 @@ export default function Index() {
             onPress={() => router.push("/timeline")}
             style={({ pressed }) => [styles.btn, pressed && styles.btnPressed]}
           >
-            <Text style={styles.btnText}>Zaman Kapsülünü Aç</Text>
+            <Text style={styles.btnText}>Open the Time Capsule</Text>
           </Pressable>
         </Animated.View>
       </View>
-
-      <Pressable
-        testID="admin-secret-gate"
-        onPress={() => router.push("/admin")}
-        style={styles.adminGate}
-        hitSlop={20}
-      >
-        <Text style={styles.adminGateText}>·</Text>
-      </Pressable>
     </SafeAreaView>
   );
 }
@@ -127,6 +118,4 @@ const styles = StyleSheet.create({
     textTransform: "uppercase",
     fontWeight: "300",
   },
-  adminGate: { position: "absolute", bottom: 8, right: 8, padding: 12 },
-  adminGateText: { color: "#1a1a1a", fontSize: 20 },
 });

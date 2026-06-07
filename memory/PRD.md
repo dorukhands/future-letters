@@ -1,42 +1,49 @@
-# PRD — Sana Bıraktığım Zaman
+# PRD — Time I Left For You
 
-## Özet
-Darya için doğum günü hediyesi olarak hazırlanmış, dijital bir "zaman kapsülü" mobil uygulaması. App Store'a yüklenmeden, web PWA olarak iPhone'da ana ekrana eklenebilir bir biçimde dağıtılır. Mektuplar/videolar tarihler kilitlidir, sadece açılma tarihi geldiğinde okunabilir. Ayrıca duyguya göre tetiklenen gizli mektuplar vardır.
+## Summary
+A digital "time capsule" mobile app, built as a birthday gift for Darya. Distributed as a web PWA (added to her iPhone home screen like a real app). All letters/videos are date-locked and can't be opened until their unlock date. Hidden mood-triggered letters are always available. UI: English. Admin panel for the boyfriend to manage all content.
 
-## Hedefler
-- Sevdiğine kişiye özel, romantik, sinematik bir deneyim
-- Tarihli kapsüller — tarihi gelmeden açılamaz
-- Gizli (duygu tetiklemeli) mektuplar her zaman açık
-- Sahibi (sevgili) için şifre korumalı admin paneli ile içerik düzenleme
-- Anında güncelleme: web tabanlı olduğu için kullanıcı (Darya) her açışında en yeni içeriği görür
+## What changed (v2)
+- Full English translation: splash, timeline, capsule detail, mini-games, admin panel
+- App rename: "Time I Left For You" (Turkish "Sana Bıraktığım Zaman" retired)
+- Seed content rewritten in English
+- Date format: `MMM D, YYYY` and countdown `Xd Yh` / `Xh Ym`
+- Splash admin secret-dot removed (admin reachable only via direct `/admin` URL — Darya can't stumble on it)
+- App display name + slug updated in `app.json`
 
-## Mimari
-- **Backend**: FastAPI + MongoDB (`motor`), `/api` prefix; otomatik seed (10 kapsül)
-- **Frontend**: Expo Router (React Native — web PWA olarak servis edilir). Karanlık tema, altın (#D4AF37) vurgular, serif tipografi (Georgia).
-- **Auth**: Admin için tek-şifreli token (Bearer). Şifre `ADMIN_PASSWORD` env değişkeninde.
+## Architecture (unchanged)
+- Backend: FastAPI + MongoDB; `/api` prefix; idempotent seed of 10 capsules on startup
+- Frontend: Expo Router (React Native) served as web PWA, mobile-first
+- Auth: single-password admin (Bearer token). `ADMIN_PASSWORD` in `.env`
 
-## Ekranlar
-1. `/` — Sinematik splash (D logosu + "Merhaba Darya" sırayla beliriyor) → "Zaman Kapsülünü Aç" butonu
-2. `/timeline` — Dikey zaman çizgisi, kilitli kapsüllerde geri sayım; altta "Gizli Mektuplar"
-3. `/capsule/[id]` — Mektup başlık + metin + (varsa) video + (varsa) mini oyun
-4. `/admin` — Şifre korumalı CRUD paneli (Tarihli/Gizli kapsül oluştur, düzenle, sil)
+## Screens
+1. `/` — Cinematic splash ("Hello Darya." → "Open the Time Capsule")
+2. `/timeline` — Vertical timeline of 7 dated capsules + 3 hidden letters
+3. `/capsule/[id]` — Letter title + body + optional video + optional mini-game
+4. `/admin` — Password-gated CRUD (Boyfriend's private screen)
 
-## Veri Modeli (`capsules`)
-- `id` (uuid), `type` ("date" | "hidden"), `title`, `body`, `unlock_date` (ISO), `trigger_label`, `video_base64`, `mini_game_type` ("love-meter" | "memory-quiz" | null), `order`, `created_at`
+## Data Model (`capsules`)
+- `id`, `type` ("date" | "hidden"), `title`, `body`, `unlock_date` (ISO), `trigger_label`, `video_base64`, `mini_game_type` ("love-meter" | "memory-quiz" | null), `order`, `created_at`
 
 ## API
-- `GET /api/capsules` — public list (kilitlilerde body gizli)
-- `GET /api/capsules/{id}` — kilitlilerde 423 döner
-- `POST /api/admin/login` — şifre → token
-- `GET/POST/PUT/DELETE /api/admin/capsules[/{id}]` — Bearer token gerekli
+- `GET /api/capsules` — public list (locked ones hide body)
+- `GET /api/capsules/{id}` — locked returns 423 "It's not time yet"
+- `POST /api/admin/login` — password → token
+- `GET/POST/PUT/DELETE /api/admin/capsules[/{id}]` — Bearer token required
 - `POST /api/admin/seed` — idempotent seed
 
-## Mini Oyunlar
-- **LoveMeter**: butonu basılı tut, %100'e kadar dolan barı izle
-- **MemoryQuiz**: 3 soruluk şakacı hafıza oyunu (her cevap "doğru")
+## Mini Games
+- LoveMeter: hold-to-fill button, 0→100%
+- MemoryQuiz: 3 playful "do you remember?" multiple-choice items
 
-## Dağıtım Stratejisi (Updates Sorusu)
-Uygulamayı Emergent "Publish" düğmesi ile web olarak yayınla → Darya'ya bağlantıyı gönder → Safari'de "Ana Ekrana Ekle" → uygulama gibi açılır. Sen `/admin`'den mektupları/videoları güncellediğinde, Darya bir sonraki açışında otomatik en güncel halini görür. App Store yok, build derdi yok.
+## Distribution (iPhone)
+There are two real paths to get this on Darya's iPhone:
 
-## Test Hesapları
-`/app/memory/test_credentials.md` dosyasında.
+1. **PWA (zero cost, recommended)** — Press "Publish" in Emergent → send Darya the link → she opens it in Safari → Share → "Add to Home Screen". The "D" gold-on-black icon appears on her home screen and behaves like a native app. Auto-updates whenever the boyfriend edits content via `/admin`.
+
+2. **Native iOS build (paid, requires Apple Developer Program $99/year)** — Required for any direct install that's not via App Store. Emergent's Publish flow can produce iOS builds, then the boyfriend distributes via TestFlight (free for testers, builds expire every 90 days) or Ad-Hoc (requires her UDID).
+
+The PWA path is what the codebase is optimized for; no App Store, no Apple ID, automatic updates.
+
+## Test Credentials
+See `/app/memory/test_credentials.md`.

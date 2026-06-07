@@ -113,16 +113,16 @@ def _full(c: dict) -> Capsule:
 
 def require_admin(authorization: Optional[str]):
     if not authorization or not authorization.startswith("Bearer "):
-        raise HTTPException(status_code=401, detail="Yetkisiz")
+        raise HTTPException(status_code=401, detail="Unauthorized")
     token = authorization[len("Bearer "):]
     if token != ADMIN_PASSWORD:
-        raise HTTPException(status_code=401, detail="Şifre hatalı")
+        raise HTTPException(status_code=401, detail="Wrong password")
 
 
 # ----- Routes -----
 @api_router.get("/")
 async def root():
-    return {"message": "Sana Bıraktığım Zaman"}
+    return {"message": "Time I Left For You"}
 
 
 @api_router.get("/capsules", response_model=List[CapsulePublic])
@@ -135,9 +135,9 @@ async def list_capsules():
 async def get_capsule(capsule_id: str):
     doc = await db.capsules.find_one({"id": capsule_id}, {"_id": 0})
     if not doc:
-        raise HTTPException(status_code=404, detail="Kapsül bulunamadı")
+        raise HTTPException(status_code=404, detail="Capsule not found")
     if not _is_unlocked(doc):
-        raise HTTPException(status_code=423, detail="Zamanı gelmedi")
+        raise HTTPException(status_code=423, detail="It's not time yet")
     return _full(doc).model_dump()
 
 
@@ -145,7 +145,7 @@ async def get_capsule(capsule_id: str):
 @api_router.post("/admin/login")
 async def admin_login(payload: AdminLogin):
     if payload.password != ADMIN_PASSWORD:
-        raise HTTPException(status_code=401, detail="Şifre hatalı")
+        raise HTTPException(status_code=401, detail="Wrong password")
     return {"token": ADMIN_PASSWORD}
 
 
@@ -175,11 +175,11 @@ async def admin_update(
     if not updates:
         doc = await db.capsules.find_one({"id": capsule_id}, {"_id": 0})
         if not doc:
-            raise HTTPException(404, "Kapsül bulunamadı")
+            raise HTTPException(404, "Capsule not found")
         return _full(doc)
     res = await db.capsules.update_one({"id": capsule_id}, {"$set": updates})
     if res.matched_count == 0:
-        raise HTTPException(404, "Kapsül bulunamadı")
+        raise HTTPException(404, "Capsule not found")
     doc = await db.capsules.find_one({"id": capsule_id}, {"_id": 0})
     return _full(doc)
 
@@ -189,7 +189,7 @@ async def admin_delete(capsule_id: str, authorization: Optional[str] = Header(No
     require_admin(authorization)
     res = await db.capsules.delete_one({"id": capsule_id})
     if res.deleted_count == 0:
-        raise HTTPException(404, "Kapsül bulunamadı")
+        raise HTTPException(404, "Capsule not found")
     return {"ok": True}
 
 
@@ -212,12 +212,12 @@ async def _seed_defaults():
         # Date capsules
         {
             "type": "date",
-            "title": "Doğum Günün Kutlu Olsun",
+            "title": "Happy Birthday",
             "body": (
-                "Merhaba güzelim, doğum günün kutlu olsun.\n\n"
-                "Bu uygulamayı tam bu gün için hazırladım. Her ay sana bir kapsül açılacak. "
-                "Bazıları mektup, bazıları video, bazıları küçük sürprizler.\n\n"
-                "Bugün ilk kapsül açıldı. Hoş geldin Darya."
+                "Hello beautiful. Happy birthday.\n\n"
+                "I built this app just for this day. Every month, a new capsule will open for you. "
+                "Some are letters, some are videos, some are little surprises.\n\n"
+                "Today the first one opened. Welcome, Darya."
             ),
             "unlock_date": "2026-07-24T00:00:00+00:00",
             "mini_game_type": "love-meter",
@@ -225,49 +225,49 @@ async def _seed_defaults():
         },
         {
             "type": "date",
-            "title": "Ağustos: Yaz Sıcağı",
-            "body": "Ağustos geldi. Umarım deniz görmüşsündür. Bu ay seninle birlikte olmasak bile, bu satırlarda hep ordayım.",
+            "title": "August: A Warm Sun",
+            "body": "August is here. I hope you've seen the sea. Even if we're not together this month, I'm right here in these lines.",
             "unlock_date": "2026-08-01T00:00:00+00:00",
             "order": 2,
         },
         {
             "type": "date",
-            "title": "Eylül: Yeni Bir Sayfa",
-            "body": "Eylül her zaman yeni başlangıçlar ayı oldu. Bu ay kendine küçük bir hediye al, benden olsun.",
+            "title": "September: A New Page",
+            "body": "September has always felt like a fresh start. This month, buy yourself something small — say it's from me.",
             "unlock_date": "2026-09-01T00:00:00+00:00",
             "mini_game_type": "memory-quiz",
             "order": 3,
         },
         {
             "type": "date",
-            "title": "Ekim: Sonbahar Mektubu",
-            "body": "Yapraklar düşerken, sen hâlâ benim için en güzel mevsimsin.",
+            "title": "October: Autumn Letter",
+            "body": "As leaves fall, you are still the most beautiful season to me.",
             "unlock_date": "2026-10-01T00:00:00+00:00",
             "order": 4,
         },
         {
             "type": "date",
-            "title": "Kasım: Üşüdüğün Zaman",
-            "body": "Kasımda üşürsün biliyorum. Bu satırları okurken sıcak bir çay yap kendine, ben yanındayım.",
+            "title": "November: When You're Cold",
+            "body": "I know you get cold in November. While you read this, make yourself a warm tea — I'm right next to you.",
             "unlock_date": "2026-11-01T00:00:00+00:00",
             "order": 5,
         },
         {
             "type": "date",
-            "title": "Ocak: Yeni Yıl",
-            "body": "Yeni bir yıl. Senin için tüm dileklerim gerçek olsun. Ve unutma, ben her zaman senin için buradayım.",
+            "title": "January: A New Year",
+            "body": "A new year. May every wish of yours come true. And remember — I am always, always here for you.",
             "unlock_date": "2027-01-01T00:00:00+00:00",
             "order": 6,
         },
         {
             "type": "date",
-            "title": "Eğer hâlâ buradaysan...",
+            "title": "If you're still here...",
             "body": (
-                "Bu siteyi hazırladığım gün seni ne kadar sevdiğimi anlatmaya çalışmıştım.\n\n"
-                "Ama bir yıl geçti.\n\n"
-                "Ve bugün seni daha çok seviyorum.\n\n"
-                "Eğer hâlâ buradaysan, eğer hâlâ açıyorsan bu kapsülü, "
-                "bil ki bir yıl önceki ben şu an mutlu. Çünkü sen hâlâ varsın."
+                "The day I built this for you, I tried to tell you how much I loved you.\n\n"
+                "A year has passed.\n\n"
+                "And today I love you even more.\n\n"
+                "If you're still here, if you're still opening this capsule, "
+                "know that the me from a year ago is happy right now. Because you are still here."
             ),
             "unlock_date": "2027-07-24T00:00:00+00:00",
             "order": 7,
@@ -275,35 +275,35 @@ async def _seed_defaults():
         # Hidden / mood-triggered capsules
         {
             "type": "hidden",
-            "title": "Mutluluğun Hak Ettiğin Şey",
+            "title": "Happiness Suits You",
             "body": (
-                "Mutlu olduğunu hayal edebiliyorum şu an. "
-                "Gözlerin gülüyordur, omuzların hafifletmiştir. "
-                "Hiçbir şey değiştirme, sadece o anı yaşa. Seni öyle çok seviyorum ki."
+                "I can picture you smiling right now. "
+                "Your eyes are laughing, your shoulders are relaxed. "
+                "Don't change a thing — just live in this moment. I love you so much."
             ),
-            "trigger_label": "Sadece çok mutluysan aç",
+            "trigger_label": "Open only when you're really happy",
             "order": 100,
         },
         {
             "type": "hidden",
-            "title": "Ağlamak Zayıflık Değil",
+            "title": "It's Okay to Cry",
             "body": (
-                "Bugün ağladıysan, hiç sorun değil. Ağlamak içindeki bir şeyleri temizlemek demek. "
-                "Bir tane derin nefes al. Sonra bir tane daha. "
-                "Sen benim için her zaman en güçlüsün, ağladığın günde bile."
+                "If you cried today, that's okay. Crying clears something out from inside. "
+                "Take a deep breath. And another. "
+                "You are still the strongest person I know — even on the days you cry."
             ),
-            "trigger_label": "Bugün ağladıysan aç",
+            "trigger_label": "Open if you cried today",
             "order": 101,
         },
         {
             "type": "hidden",
-            "title": "Ben Buradayım",
+            "title": "I'm Right Here",
             "body": (
-                "Beni özlediysen — ki muhtemelen şu an öyledir — gözünü kapat. "
-                "Şimdi avucunun içine bak. Hatırlıyor musun, parmaklarımız nasıl da geçerdi birbirine? "
-                "İşte ben oradayım. Hep oradayım."
+                "If you miss me — and you probably do right now — close your eyes. "
+                "Look at the inside of your palm. Remember how our fingers used to lace together? "
+                "That's where I am. Always there."
             ),
-            "trigger_label": "Beni özlediysen aç",
+            "trigger_label": "Open when you miss me",
             "order": 102,
         },
     ]

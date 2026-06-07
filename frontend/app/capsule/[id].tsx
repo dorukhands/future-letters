@@ -16,14 +16,14 @@ import LoveMeter from "@/src/components/LoveMeter";
 import MemoryQuiz from "@/src/components/MemoryQuiz";
 import VideoPlayer from "@/src/components/VideoPlayer";
 
-const MONTHS_TR = [
-  "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
-  "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık",
+const MONTHS_EN = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ];
 function fmtDate(iso?: string | null) {
   if (!iso) return "";
   const d = new Date(iso);
-  return `${d.getUTCDate()} ${MONTHS_TR[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  return `${MONTHS_EN[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
 }
 
 export default function CapsuleDetail() {
@@ -64,7 +64,7 @@ export default function CapsuleDetail() {
           style={styles.backBtn}
           hitSlop={12}
         >
-          <Text style={styles.backText}>← Geri</Text>
+          <Text style={styles.backText}>← Back</Text>
         </Pressable>
         <Text style={styles.brandTiny}>D</Text>
       </View>
@@ -79,7 +79,7 @@ export default function CapsuleDetail() {
         {error && (
           <View style={styles.errorBox} testID="capsule-error">
             <Text style={styles.lockIcon}>🔒</Text>
-            <Text style={styles.errorTitle}>Zamanı gelmedi</Text>
+            <Text style={styles.errorTitle}>Not yet</Text>
             <Text style={styles.errorBody}>{error}</Text>
           </View>
         )}
@@ -109,7 +109,7 @@ export default function CapsuleDetail() {
             {capsule.mini_game_type === "memory-quiz" && <MemoryQuiz />}
 
             <View style={styles.signOff}>
-              <Text style={styles.signText}>— Seni seven biri</Text>
+              <Text style={styles.signText}>— Someone who loves you</Text>
             </View>
           </View>
         )}

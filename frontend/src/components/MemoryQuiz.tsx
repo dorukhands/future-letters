@@ -5,18 +5,18 @@ import { colors, fonts } from "@/src/theme";
 
 const QUESTIONS = [
   {
-    q: "Birlikte ilk gittiğimiz kafede ne içmiştik?",
-    options: ["Cappuccino", "Türk kahvesi", "Hatırlamıyorum ama önemli değildi"],
+    q: "What did we drink the first time we sat down together?",
+    options: ["Cappuccino", "Turkish coffee", "I don't remember, but it didn't matter"],
     correct: 2,
   },
   {
-    q: "Sana ilk kez 'seni seviyorum' dediğimde ne yapıyorduk?",
-    options: ["Yürüyorduk", "Film izliyorduk", "Konuşmuyorduk bile, sadece bakışıyorduk"],
+    q: "When I told you 'I love you' for the first time, what were we doing?",
+    options: ["Walking", "Watching a movie", "Not saying anything, just looking at each other"],
     correct: 2,
   },
   {
-    q: "Doğru cevap nedir?",
-    options: ["Sevdiğim", "Çok sevdiğim", "Tarif edilemez biçimde sevdiğim"],
+    q: "What's the right answer?",
+    options: ["Loved", "Loved a lot", "Loved more than I could ever describe"],
     correct: 2,
   },
 ];
@@ -29,9 +29,9 @@ export default function MemoryQuiz() {
   if (step >= QUESTIONS.length) {
     return (
       <View style={styles.box} testID="memory-quiz-done">
-        <Text style={styles.label}>Mini Oyun — Hafıza</Text>
-        <Text style={styles.body}>Skorun: {score} / {QUESTIONS.length}</Text>
-        <Text style={styles.bodyDim}>Aslında her cevap doğruydu. Her şeyi hatırladım ben de.</Text>
+        <Text style={styles.label}>Mini Game — Memory</Text>
+        <Text style={styles.body}>Score: {score} / {QUESTIONS.length}</Text>
+        <Text style={styles.bodyDim}>Honestly, every answer was right. I remembered all of it too.</Text>
       </View>
     );
   }
@@ -50,7 +50,7 @@ export default function MemoryQuiz() {
 
   return (
     <View style={styles.box} testID="memory-quiz">
-      <Text style={styles.label}>Mini Oyun — Hafıza ({step + 1}/{QUESTIONS.length})</Text>
+      <Text style={styles.label}>Mini Game — Memory ({step + 1}/{QUESTIONS.length})</Text>
       <Text style={styles.body}>{q.q}</Text>
       <View style={styles.options}>
         {q.options.map((opt, i) => {

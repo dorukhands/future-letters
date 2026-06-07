@@ -15,16 +15,16 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { colors, fonts } from "@/src/theme";
 import { listCapsules, type Capsule } from "@/src/api";
 
-const MONTHS_TR = [
-  "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
-  "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık",
+const MONTHS_EN = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ];
 
 function fmtDate(iso?: string | null) {
   if (!iso) return "";
   try {
     const d = new Date(iso);
-    return `${d.getUTCDate()} ${MONTHS_TR[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+    return `${MONTHS_EN[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
   } catch {
     return iso;
   }
@@ -35,12 +35,12 @@ function countdown(iso?: string | null) {
   const target = new Date(iso).getTime();
   const now = Date.now();
   const ms = target - now;
-  if (ms <= 0) return "Açıldı";
+  if (ms <= 0) return "Unlocked";
   const days = Math.floor(ms / 86400000);
   const hours = Math.floor((ms % 86400000) / 3600000);
-  if (days >= 1) return `${days} gün ${hours} saat`;
+  if (days >= 1) return `${days}d ${hours}h`;
   const mins = Math.floor((ms % 3600000) / 60000);
-  return `${hours} saat ${mins} dakika`;
+  return `${hours}h ${mins}m`;
 }
 
 export default function Timeline() {
@@ -110,8 +110,8 @@ export default function Timeline() {
       >
         <View style={styles.header} testID="timeline-header">
           <Text style={styles.brandSmall}>D</Text>
-          <Text style={styles.title}>Sana Bıraktığım Zaman</Text>
-          <Text style={styles.subtitle}>Geleceğe küçük parçalar bıraktım.</Text>
+          <Text style={styles.title}>Time I Left For You</Text>
+          <Text style={styles.subtitle}>Little pieces left for the future.</Text>
         </View>
 
         {loading && (
@@ -128,7 +128,7 @@ export default function Timeline() {
 
         {!loading && date.length > 0 && (
           <View style={styles.timelineSection}>
-            <Text style={styles.sectionLabel}>Zaman Çizgisi</Text>
+            <Text style={styles.sectionLabel}>Timeline</Text>
             <View style={styles.timeline}>
               {date.map((c, idx) => (
                 <Animated.View
@@ -175,7 +175,7 @@ export default function Timeline() {
                       style={[styles.cardTitle, !c.is_unlocked && styles.cardTitleLocked]}
                       numberOfLines={2}
                     >
-                      {c.is_unlocked ? c.title : "Zamanı gelmedi"}
+                      {c.is_unlocked ? c.title : "Not yet"}
                     </Text>
                     {!c.is_unlocked && (
                       <Text style={styles.countdown} testID={`countdown-${c.id}`}>
@@ -194,8 +194,8 @@ export default function Timeline() {
 
         {!loading && hidden.length > 0 && (
           <View style={styles.hiddenSection} testID="hidden-section">
-            <Text style={styles.sectionLabel}>Gizli Mektuplar</Text>
-            <Text style={styles.sectionHint}>Tarih yerine duygu. Sadece içinden geldiğinde aç.</Text>
+            <Text style={styles.sectionLabel}>Hidden Letters</Text>
+            <Text style={styles.sectionHint}>Not dates — feelings. Open only when it feels right.</Text>
             <View style={styles.hiddenList}>
               {hidden.map((c) => (
                 <Pressable
@@ -216,7 +216,7 @@ export default function Timeline() {
         )}
 
         <View style={styles.footer}>
-          <Text style={styles.footerText}>Daria için. Sonsuza dek.</Text>
+          <Text style={styles.footerText}>For Darya. Always.</Text>
         </View>
       </ScrollView>
     </SafeAreaView>
