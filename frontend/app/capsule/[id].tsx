@@ -15,6 +15,7 @@ import { getCapsule, type CapsuleFull } from "@/src/api";
 import LoveMeter from "@/src/components/LoveMeter";
 import MemoryQuiz from "@/src/components/MemoryQuiz";
 import VideoPlayer from "@/src/components/VideoPlayer";
+import Confetti from "@/src/components/Confetti";
 
 const MONTHS_EN = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -24,6 +25,17 @@ function fmtDate(iso?: string | null) {
   if (!iso) return "";
   const d = new Date(iso);
   return `${MONTHS_EN[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+}
+
+function isBirthdayCapsule(c: CapsuleFull | null): boolean {
+  if (!c || c.type !== "date" || !c.unlock_date) return false;
+  try {
+    const d = new Date(c.unlock_date);
+    // Birthday is July 24 (any year)
+    return d.getUTCMonth() === 6 && d.getUTCDate() === 24;
+  } catch {
+    return false;
+  }
 }
 
 export default function CapsuleDetail() {
@@ -57,6 +69,7 @@ export default function CapsuleDetail() {
 
   return (
     <SafeAreaView style={styles.root} edges={["top", "bottom"]}>
+      <Confetti active={!loading && !!capsule && isBirthdayCapsule(capsule)} />
       <View style={styles.topBar}>
         <Pressable
           testID="back-button"
