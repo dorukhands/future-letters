@@ -16,6 +16,7 @@ import LoveMeter from "@/src/components/LoveMeter";
 import MemoryQuiz from "@/src/components/MemoryQuiz";
 import VideoPlayer from "@/src/components/VideoPlayer";
 import Confetti from "@/src/components/Confetti";
+import { playCelebration, resetCelebration } from "@/src/utils/celebration-sound";
 
 const MONTHS_EN = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -48,15 +49,21 @@ export default function CapsuleDetail() {
   useFocusEffect(
     useCallback(() => {
       let mounted = true;
+      resetCelebration(); // allow sound to play again on next entry
       (async () => {
         if (!id) return;
         try {
           setLoading(true);
           setError(null);
           const c = await getCapsule(String(id));
-          if (mounted) setCapsule(c);
+          if (mounted) {
+            setCapsule(c);
+            if (isBirthdayCapsule(c)) {
+              playCelebration();
+            }
+          }
         } catch (e: any) {
-          if (mounted) setError(e?.message || "Bir hata oluştu");
+          if (mounted) setError(e?.message || "Something went wrong");
         } finally {
           if (mounted) setLoading(false);
         }
