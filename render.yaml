@@ -1,0 +1,46 @@
+# Render Blueprint — Sana Bıraktığım Zaman
+# Deploys both backend (FastAPI) and frontend (Expo web export) in one shot.
+# After signup on Render: Connect GitHub → New → Blueprint → select this repo → deploy.
+
+services:
+  # ─── Backend (FastAPI) ────────────────────────────────────────
+  - type: web
+    name: future-letters-backend
+    runtime: python
+    plan: free  # 15 min idle sleep, wakes ~30 sec on next request
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MONGO_URL
+        sync: false           # set manually from MongoDB Atlas
+      - key: DB_NAME
+        value: time_capsule_db
+      - key: ADMIN_PASSWORD
+        sync: false           # set manually — keep secret
+      - key: PYTHON_VERSION
+        value: "3.11.10"
+    healthCheckPath: /api/
+
+  # ─── Frontend (Expo Web static export) ────────────────────────
+  - type: web
+    name: future-letters-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: yarn install --frozen-lockfile && yarn expo export -p web
+    staticPublishPath: dist
+    envVars:
+      - key: EXPO_PUBLIC_BACKEND_URL
+        fromService:
+          name: future-letters-backend
+          type: web
+          property: host       # auto-injects backend URL
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+    routes:
+      # SPA fallback — all unknown routes go to index.html
+      - type: rewrite
+        source: /*
+        destination: /index.html

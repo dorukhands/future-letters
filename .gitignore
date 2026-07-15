@@ -80,3 +80,11 @@ memory/test_credentials.md
 
 # Mobile development
 android-sdk/
+# Secrets — never commit real .env files
+.env
+backend/.env
+frontend/.env
+
+# Expo web build output
+frontend/dist/
+frontend/.expo/
