@@ -217,101 +217,145 @@ async def admin_seed(authorization: Optional[str] = Header(None)):
 async def _seed_defaults():
     """Initial capsules — boyfriend can edit through admin."""
     defaults = [
-        # Date capsules
+        # Date capsules — only notes, no games/videos
         {
             "type": "date",
-            "title": "Happy Birthday",
+            "title": "🎂 Doğum Günün Kutlu Olsun Bebeğim",
             "body": (
-                "Hello beautiful. Happy birthday.\n\n"
-                "I built this app just for this day. Every month, a new capsule will open for you. "
-                "Some are letters, some are videos, some are little surprises.\n\n"
-                "Today the first one opened. Welcome, Darya."
+                "Merhaba doğum günü kızı 🎉\n\n"
+                "Bugün 24 Temmuz. Yani senin günün. Yani dünyanın en güzel gününün başladığı gün.\n\n"
+                "Küçük bir itiraf: Bu uygulamayı yaparken 47 kere hata verdi, 3 kere bilgisayarı kapatıp \n"
+                "gitmek istedim, 1 kere de tuşlara vurdum. Ama sonunda başardım — çünkü sen buna değersin.\n\n"
+                "Şimdi ciddi olalım biraz:\n"
+                "Seninle tanıştığım andan beri hayatım bir öncesi bir de sonrası diye ikiye bölündü. "
+                "Öncesi kısımda bir çocuk vardı ki hayatı tarif edemezdi. Sonrasında ise senin gülüşünü "
+                "gördüğünde 'işte' diyen biri var.\n\n"
+                "Bugün bir dilek tut ve mumları üfle. Sonra da benim adıma bir dilek daha tut — \n"
+                "benim tek dileğim zaten senin dileklerin gerçek olsun.\n\n"
+                "Doğum günün kutlu olsun aşkım. Seni hayatımdaki en büyük şans olarak sayıyorum. "
+                "(İkinciyse, üniversiteyi geçmemdi ama ondan çok daha önemlisin sen 😄)\n\n"
+                "Seni seviyorum. Çok. Fazla. Hâlâ."
             ),
             "unlock_date": "2026-07-24T00:00:00+00:00",
-            "mini_game_type": "love-meter",
             "order": 1,
         },
         {
             "type": "date",
-            "title": "August: A Warm Sun",
-            "body": "August is here. I hope you've seen the sea. Even if we're not together this month, I'm right here in these lines.",
+            "title": "Ağustos: Yaz sana yakıştı",
+            "body": (
+                "1 Ağustos. Yaz orta yerinde.\n\n"
+                "Umarım şu an denize yakın bir yerdesin. Umarım cildinde tuz kokusu, saçında rüzgâr var. "
+                "Umarım güneşten yorulmuş, gölgeye kaçmışsın ve o gölgede bir dondurma yiyorsun.\n\n"
+                "Bilirsin, ben yazı çok severim. Ama seninle geçirdiğim ilk yazdan sonra 'yaz' kelimesi "
+                "artık benim için bir mevsim değil — senin adının başka bir söylenişi.\n\n"
+                "Bu ay kendine iyi bak. Bol su iç. Kremini sürmeyi unutma. Ve arada bir gökyüzüne bak — "
+                "orada bir yerlerde ben de aynı gökyüzüne bakıyor olacağım.\n\n"
+                "Uzaklardan da olsa, hep yanındayım."
+            ),
             "unlock_date": "2026-08-01T00:00:00+00:00",
             "order": 2,
         },
         {
             "type": "date",
-            "title": "September: A New Page",
-            "body": "September has always felt like a fresh start. This month, buy yourself something small — say it's from me.",
+            "title": "Eylül: Yeni bir sayfa",
+            "body": (
+                "1 Eylül. Yaz bitiyor, sonbahar başlıyor.\n\n"
+                "Eylül hep yeni başlangıçların ayı olmuştur benim için. Okulun ilk günü, defterlerin "
+                "boş sayfaları, kalem kutularının o özel kokusu.\n\n"
+                "Bu ay senin için de yeni bir sayfa açılsın istiyorum. Neyi bırakmak istiyorsan bırak. "
+                "Hangi cesarete ihtiyacın varsa al. Ne dilersen dile.\n\n"
+                "Ve unutma: Ne yaparsan yap, ne kadar zor gelirse gelsin, senin arkanda hep bir ben olacak. "
+                "Sessizce, gürültüsüzce, ama her zaman.\n\n"
+                "Bugün kendine küçük bir hediye al. Küçücük. Bir kalem, bir çiçek, bir kahve. "
+                "Benim için al onu. Söz veriyorum: Sen aldığında, sanki ben almışım gibi mutlu olacağım."
+            ),
             "unlock_date": "2026-09-01T00:00:00+00:00",
-            "mini_game_type": "memory-quiz",
             "order": 3,
         },
         {
             "type": "date",
-            "title": "October: Autumn Letter",
-            "body": "As leaves fall, you are still the most beautiful season to me.",
+            "title": "Ekim: Sonbaharın en güzel yanı",
+            "body": (
+                "1 Ekim. Yapraklar sararmaya başladı.\n\n"
+                "Sonbaharı seviyorum çünkü sonbahar da senin gibi — hem hüzünlü hem güzel, hem sakin "
+                "hem canlı. Yapraklar dökülürken bile bir şeylere umut olur.\n\n"
+                "Bu ay sana bir şey söylemek istiyorum: Sen benim için sadece 'sevdiğim insan' değilsin. "
+                "Sen benim en iyi arkadaşım, en sağlam limanım, en dürüst aynamsın. Ne zaman kendimi \n"
+                "kaybetsem, sende kendimi buluyorum.\n\n"
+                "Bir sıcak çay yap kendine. Camdan dışarıya bak. Yaprakların dansını izle. "
+                "Ve şunu bil: Şu an bir yerlerde, ben de aynı yaprakların düşüşünü izliyorum, seni düşünerek.\n\n"
+                "Sonbaharın en güzel yanı — bir sonraki bahara olan umut."
+            ),
             "unlock_date": "2026-10-01T00:00:00+00:00",
             "order": 4,
         },
         {
             "type": "date",
-            "title": "November: When You're Cold",
-            "body": "I know you get cold in November. While you read this, make yourself a warm tea — I'm right next to you.",
+            "title": "Kasım: Üşüdüğünde okuman için",
+            "body": (
+                "1 Kasım. Hava soğudu, biliyorum.\n\n"
+                "Sen kasımda üşürsün. Ellerinin buz gibi olduğunu, ayaklarının burun uçlarının kızardığını "
+                "biliyorum. Bu yüzden bu mektubu şimdi yazıyorum — üşüdüğünde okuyasın diye.\n\n"
+                "Şu an gözünü bir saniye kapa. Derin bir nefes al. \n"
+                "Şimdi hayal et: Benim ellerim senin ellerinde. Senin ellerin ısındı. Kalbin de.\n\n"
+                "Bu mektup soğuk günlerde sıcak bir battaniye olsun sana. \n"
+                "Ne zaman üşürsen aç ve oku. Her okuduğunda içinde küçücük bir sıcaklık hisset.\n\n"
+                "Çünkü ben oradayım. Hep oradayım. Ve seni ısıtmak için buradayım."
+            ),
             "unlock_date": "2026-11-01T00:00:00+00:00",
             "order": 5,
         },
         {
             "type": "date",
-            "title": "January: A New Year",
-            "body": "A new year. May every wish of yours come true. And remember — I am always, always here for you.",
-            "unlock_date": "2027-01-01T00:00:00+00:00",
+            "title": "Aralık: Yılın son ayı, en güzeli",
+            "body": (
+                "1 Aralık. Yıl bitiyor, yeni bir yıl yaklaşıyor.\n\n"
+                "Bu yıl neler yaşadın? Neler öğrendin? Nelere gülmüşsün, nelere ağlamışsın?\n\n"
+                "Ben senin adına bir liste yaptım:\n"
+                "— Sen bu yıl daha güçlü oldun (kendini hâlâ görmesen de).\n"
+                "— Sen bu yıl daha güzel oldun (bu mümkün değil sanmıştım ama oldu).\n"
+                "— Sen bu yıl daha çok sevildin (benim tarafımdan, hem de nasıl).\n\n"
+                "Aralık sıcak evler, sıcak yemekler, sıcak battaniyeler ayı. Kar yağarsa camdan izle. "
+                "Yıldızlar parlarsa dilek tut. Ve yeni yıla girerken, bir şey bil:\n\n"
+                "Sonraki yıl da, ondan sonraki de, hep senin yanında olacak birileri var. "
+                "Ben, aramızdaki mesafe ne olursa olsun, hep onlardan biriyim.\n\n"
+                "Yılın son ayı en güzeli oldu — çünkü sen hâlâ buradasın. 🕯️"
+            ),
+            "unlock_date": "2026-12-01T00:00:00+00:00",
             "order": 6,
         },
-        {
-            "type": "date",
-            "title": "If you're still here...",
-            "body": (
-                "The day I built this for you, I tried to tell you how much I loved you.\n\n"
-                "A year has passed.\n\n"
-                "And today I love you even more.\n\n"
-                "If you're still here, if you're still opening this capsule, "
-                "know that the me from a year ago is happy right now. Because you are still here."
-            ),
-            "unlock_date": "2027-07-24T00:00:00+00:00",
-            "order": 7,
-        },
-        # Hidden / mood-triggered capsules
+        # Hidden / mood-triggered capsules — Turkish
         {
             "type": "hidden",
-            "title": "Happiness Suits You",
+            "title": "Mutluluk sana yakışıyor",
             "body": (
-                "I can picture you smiling right now. "
-                "Your eyes are laughing, your shoulders are relaxed. "
-                "Don't change a thing — just live in this moment. I love you so much."
+                "Mutlu olduğunu hayal edebiliyorum şu an. "
+                "Gözlerin gülüyordur, omuzların hafiflemişt̆ir. "
+                "Hiçbir şey değiştirme, sadece o anı yaşa. Seni öyle çok seviyorum ki."
             ),
-            "trigger_label": "Open only when you're really happy",
+            "trigger_label": "Sadece çok mutluysan aç",
             "order": 100,
         },
         {
             "type": "hidden",
-            "title": "It's Okay to Cry",
+            "title": "Ağlamak zayıflık değil",
             "body": (
-                "If you cried today, that's okay. Crying clears something out from inside. "
-                "Take a deep breath. And another. "
-                "You are still the strongest person I know — even on the days you cry."
+                "Bugün ağladıysan, hiç sorun değil. Ağlamak içindeki bir şeyleri temizlemek demek. "
+                "Bir tane derin nefes al. Sonra bir tane daha. "
+                "Sen benim için her zaman en güçlüsün, ağladığın günde bile."
             ),
-            "trigger_label": "Open if you cried today",
+            "trigger_label": "Bugün ağladıysan aç",
             "order": 101,
         },
         {
             "type": "hidden",
-            "title": "I'm Right Here",
+            "title": "Ben buradayım",
             "body": (
-                "If you miss me — and you probably do right now — close your eyes. "
-                "Look at the inside of your palm. Remember how our fingers used to lace together? "
-                "That's where I am. Always there."
+                "Beni özlediysen — ki muhtemelen şu an öyledir — gözünü kapat. "
+                "Şimdi avucunun içine bak. Hatırlıyor musun, parmaklarımız nasıl da geçerdi birbirine? "
+                "İşte ben oradayım. Hep oradayım."
             ),
-            "trigger_label": "Open when you miss me",
+            "trigger_label": "Beni özlediysen aç",
             "order": 102,
         },
     ]

@@ -1,4 +1,4 @@
-// Admin panel — password-gated CRUD for capsules
+// Admin panel — Türkçe (sadece sahibinin gördüğü panel)
 import { useCallback, useEffect, useState } from "react";
 import {
   View,
@@ -50,7 +50,7 @@ export default function Admin() {
       const list = await adminListCapsules();
       setItems(list);
     } catch (e: any) {
-      setAuthError(e?.message || "Error");
+      setAuthError(e?.message || "Hata");
     } finally {
       setBusy(false);
     }
@@ -72,7 +72,7 @@ export default function Admin() {
       await adminLogin(password);
       setAuthed(true);
     } catch (e: any) {
-      setAuthError(e?.message || "Wrong password");
+      setAuthError(e?.message || "Şifre hatalı");
     } finally {
       setBusy(false);
     }
@@ -94,7 +94,7 @@ export default function Admin() {
       is_unlocked: false,
       has_video: false,
       unlock_date: type === "date" ? "2026-12-01T00:00:00+00:00" : null,
-      trigger_label: type === "hidden" ? "Open when you want to" : null,
+      trigger_label: type === "hidden" ? "İstediğinde aç" : null,
       mini_game_type: null,
       video_base64: null,
     });
@@ -116,15 +116,15 @@ export default function Admin() {
       };
       if (editing.id) {
         await adminUpdate(editing.id, payload);
-        showToast("Updated");
+        showToast("Güncellendi");
       } else {
         await adminCreate(payload);
-        showToast("Added");
+        showToast("Eklendi");
       }
       setEditing(null);
       load();
     } catch (e: any) {
-      showToast(e?.message || "Error");
+      showToast(e?.message || "Hata");
     } finally {
       setBusy(false);
     }
@@ -134,10 +134,10 @@ export default function Admin() {
     setBusy(true);
     try {
       await adminDelete(id);
-      showToast("Deleted");
+      showToast("Silindi");
       load();
     } catch (e: any) {
-      showToast(e?.message || "Error");
+      showToast(e?.message || "Hata");
     } finally {
       setBusy(false);
     }
@@ -148,10 +148,10 @@ export default function Admin() {
     try {
       const next = !c.force_unlocked;
       await adminUpdate(c.id, { force_unlocked: next });
-      showToast(next ? "Unlocked 🔓" : "Re-locked 🔒");
+      showToast(next ? "Kilit açıldı 🔓" : "Tekrar kilitlendi 🔒");
       load();
     } catch (e: any) {
-      showToast(e?.message || "Error");
+      showToast(e?.message || "Hata");
     } finally {
       setBusy(false);
     }
@@ -172,12 +172,12 @@ export default function Admin() {
           <View style={styles.loginWrap}>
             <Text style={styles.brandBig}>D</Text>
             <Text style={styles.loginTitle}>Admin</Text>
-            <Text style={styles.loginHint}>Only you.</Text>
+            <Text style={styles.loginHint}>Sadece sen.</Text>
             <TextInput
               testID="admin-password-input"
               value={password}
               onChangeText={setPassword}
-              placeholder="password"
+              placeholder="şifre"
               placeholderTextColor={colors.textMuted}
               secureTextEntry
               style={styles.passInput}
@@ -185,7 +185,7 @@ export default function Admin() {
             />
             {authError && <Text style={styles.errorText}>{authError}</Text>}
             <Pressable testID="admin-login-button" onPress={doLogin} style={styles.btn} disabled={busy}>
-              <Text style={styles.btnText}>{busy ? "..." : "Enter"}</Text>
+              <Text style={styles.btnText}>{busy ? "..." : "Giriş"}</Text>
             </Pressable>
           </View>
         </KeyboardAvoidingView>
@@ -201,22 +201,22 @@ export default function Admin() {
     <SafeAreaView style={styles.root} edges={["top", "bottom"]}>
       <View style={styles.topBar}>
         <Pressable onPress={() => router.replace("/")} testID="admin-home">
-          <Text style={styles.linkText}>Preview ↗</Text>
+          <Text style={styles.linkText}>Önizleme ↗</Text>
         </Pressable>
         <Pressable onPress={doLogout} testID="admin-logout">
-          <Text style={styles.linkText}>Sign out</Text>
+          <Text style={styles.linkText}>Çıkış</Text>
         </Pressable>
       </View>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 60 }}>
-        <Text style={styles.h1}>Capsules</Text>
-        <Text style={styles.sub}>{items.length} entries</Text>
+        <Text style={styles.h1}>Kapsüller</Text>
+        <Text style={styles.sub}>{items.length} kayıt</Text>
 
         <View style={styles.actionsRow}>
           <Pressable testID="add-date-capsule" onPress={() => startNew("date")} style={styles.smallBtn}>
-            <Text style={styles.smallBtnText}>+ Dated</Text>
+            <Text style={styles.smallBtnText}>+ Tarihli</Text>
           </Pressable>
           <Pressable testID="add-hidden-capsule" onPress={() => startNew("hidden")} style={styles.smallBtn}>
-            <Text style={styles.smallBtnText}>+ Hidden</Text>
+            <Text style={styles.smallBtnText}>+ Gizli</Text>
           </Pressable>
         </View>
 
@@ -232,11 +232,11 @@ export default function Admin() {
             <View key={c.id} style={styles.adminItem} testID={`admin-item-${c.id}`}>
               <View style={styles.itemTopRow}>
                 <Text style={styles.itemKind}>
-                  {c.type === "date" ? (c.unlock_date?.slice(0, 10) ?? "?") : "HIDDEN"}
+                  {c.type === "date" ? (c.unlock_date?.slice(0, 10) ?? "?") : "GİZLİ"}
                 </Text>
                 {c.type === "date" && (
                   <Text style={[styles.itemBadge, effectivelyLocked ? styles.badgeLocked : styles.badgeOpen]}>
-                    {effectivelyLocked ? "🔒 LOCKED" : (c.force_unlocked ? "🔓 FORCED" : "🔓 OPEN")}
+                    {effectivelyLocked ? "🔒 KİLİTLİ" : (c.force_unlocked ? "🔓 ELLE AÇIK" : "🔓 AÇIK")}
                   </Text>
                 )}
               </View>
@@ -250,7 +250,7 @@ export default function Admin() {
                     style={[styles.itemBtn, { borderColor: colors.gold }]}
                   >
                     <Text style={[styles.itemBtnText, { color: colors.gold }]}>
-                      {c.force_unlocked ? "Re-lock" : "Unlock now"}
+                      {c.force_unlocked ? "Tekrar kilitle" : "Şimdi aç"}
                     </Text>
                   </Pressable>
                 )}
@@ -259,14 +259,14 @@ export default function Admin() {
                   onPress={() => setEditing(c)}
                   style={styles.itemBtn}
                 >
-                  <Text style={styles.itemBtnText}>Edit</Text>
+                  <Text style={styles.itemBtnText}>Düzenle</Text>
                 </Pressable>
                 <Pressable
                   testID={`delete-${c.id}`}
                   onPress={() => remove(c.id)}
                   style={[styles.itemBtn, { borderColor: colors.error }]}
                 >
-                  <Text style={[styles.itemBtnText, { color: colors.error }]}>Delete</Text>
+                  <Text style={[styles.itemBtnText, { color: colors.error }]}>Sil</Text>
                 </Pressable>
               </View>
             </View>
@@ -303,20 +303,20 @@ function Editor({
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
         <View style={styles.topBar}>
           <Pressable onPress={() => setEditing(null)} testID="editor-cancel">
-            <Text style={styles.linkText}>← Cancel</Text>
+            <Text style={styles.linkText}>← İptal</Text>
           </Pressable>
           <Pressable onPress={save} disabled={busy} testID="editor-save">
-            <Text style={[styles.linkText, { color: colors.gold }]}>{busy ? "..." : "Save"}</Text>
+            <Text style={[styles.linkText, { color: colors.gold }]}>{busy ? "..." : "Kaydet"}</Text>
           </Pressable>
         </View>
         <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 80, gap: 16 }}>
-          <Text style={styles.h1}>{editing.id ? "Edit" : "New Capsule"}</Text>
-          <Text style={styles.label}>Type: {editing.type === "date" ? "Dated" : "Hidden (mood-triggered)"}</Text>
+          <Text style={styles.h1}>{editing.id ? "Düzenle" : "Yeni Kapsül"}</Text>
+          <Text style={styles.label}>Tür: {editing.type === "date" ? "Tarihli" : "Gizli (duygu tetiklemeli)"}</Text>
 
           {editing.type === "date" && (
             <Field
               testID="field-unlock-date"
-              label="Unlock date (ISO, e.g. 2026-12-01T00:00:00+00:00)"
+              label="Açılma tarihi (ISO, örn: 2026-12-01T00:00:00+00:00)"
               value={editing.unlock_date || ""}
               onChange={(v) => setField("unlock_date", v)}
             />
@@ -324,7 +324,7 @@ function Editor({
           {editing.type === "hidden" && (
             <Field
               testID="field-trigger"
-              label="Trigger (e.g. Open when you miss me)"
+              label="Tetikleyici (örn: Beni özlediysen aç)"
               value={editing.trigger_label || ""}
               onChange={(v) => setField("trigger_label", v)}
             />
@@ -332,39 +332,26 @@ function Editor({
 
           <Field
             testID="field-title"
-            label="Title"
+            label="Başlık"
             value={editing.title}
             onChange={(v) => setField("title", v)}
           />
           <Field
             testID="field-body"
-            label="Letter body"
+            label="Mektup metni"
             value={editing.body}
             onChange={(v) => setField("body", v)}
             multiline
           />
           <Field
             testID="field-order"
-            label="Order (number, lower = appears first)"
+            label="Sıralama (sayı — küçük olan üstte)"
             value={String(editing.order)}
             onChange={(v) => setField("order", Number(v) || 0)}
           />
-          <Field
-            testID="field-mini-game"
-            label="Mini game (blank, love-meter, or memory-quiz)"
-            value={editing.mini_game_type || ""}
-            onChange={(v) => setField("mini_game_type", v || null)}
-          />
-          <Field
-            testID="field-video"
-            label="Video (base64 data URL, e.g. data:video/mp4;base64,...)"
-            value={editing.video_base64 || ""}
-            onChange={(v) => setField("video_base64", v || null)}
-            multiline
-          />
 
           <Pressable onPress={save} disabled={busy} style={styles.btn} testID="editor-save-big">
-            <Text style={styles.btnText}>{busy ? "..." : "Save"}</Text>
+            <Text style={styles.btnText}>{busy ? "..." : "Kaydet"}</Text>
           </Pressable>
         </ScrollView>
       </KeyboardAvoidingView>
