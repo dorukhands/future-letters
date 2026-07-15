@@ -5,7 +5,6 @@ import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { colors, fonts } from "@/src/theme";
 import { useLang } from "@/src/i18n";
-import LanguageToggle from "@/src/components/LanguageToggle";
 
 export default function Index() {
   const router = useRouter();
@@ -36,10 +35,6 @@ export default function Index() {
 
   return (
     <SafeAreaView style={styles.root} edges={["top", "bottom"]}>
-      <View style={styles.topRight}>
-        <LanguageToggle />
-      </View>
-
       <View style={styles.center}>
         <Animated.View style={{ opacity: logoAnim, transform: [{ scale: breathe }] }}>
           <View style={styles.logoCircle}>

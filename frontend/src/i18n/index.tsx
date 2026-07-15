@@ -1,10 +1,8 @@
-// Language provider — stores preference in local storage, exposes hook
-import { createContext, useContext, useEffect, useState, useCallback, ReactNode } from "react";
-import { storage } from "@/src/utils/storage";
+// Language provider — Russian only. Toggle removed.
+import { createContext, useContext, ReactNode } from "react";
 import { translations, type Lang, type Translations } from "./translations";
 
-const KEY = "lang";
-const DEFAULT: Lang = "tr";
+const FIXED_LANG: Lang = "ru";
 
 type Ctx = {
   lang: Lang;
@@ -13,33 +11,14 @@ type Ctx = {
 };
 
 const LanguageContext = createContext<Ctx>({
-  lang: DEFAULT,
-  t: translations[DEFAULT],
+  lang: FIXED_LANG,
+  t: translations[FIXED_LANG],
   setLang: () => {},
 });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(DEFAULT);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    (async () => {
-      const saved = await storage.getItem(KEY, DEFAULT);
-      if (saved === "tr" || saved === "ru") setLangState(saved);
-      setReady(true);
-    })();
-  }, []);
-
-  const setLang = useCallback((l: Lang) => {
-    setLangState(l);
-    storage.setItem(KEY, l);
-  }, []);
-
-  // Prevent flash of default before storage read
-  if (!ready) return null;
-
   return (
-    <LanguageContext.Provider value={{ lang, t: translations[lang], setLang }}>
+    <LanguageContext.Provider value={{ lang: FIXED_LANG, t: translations[FIXED_LANG], setLang: () => {} }}>
       {children}
     </LanguageContext.Provider>
   );

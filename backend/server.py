@@ -220,153 +220,154 @@ async def _seed_defaults():
         # Date capsules — flirt tone, not committed relationship
         {
             "type": "date",
-            "title": "🎂 Doğum günün kutlu olsun Darya",
+            "title": "🎂 С днём рождения, Дарья",
             "body": (
-                "Merhaba Darya.\n\n"
-                "Bugün 24 Temmuz. Yani senin günün.\n\n"
-                "Küçük bir itiraf: Bu uygulamayı yaparken 47 kere hata verdi, 3 kere bilgisayarı "
-                "kapatıp gitmek istedim, 1 kere de tuşlara vurdum. Ama sonunda başardım — "
-                "çünkü sen buna değersin.\n\n"
-                "Sana bir hediye almak istedim ama şey, sana ne alsam sen zaten daha iyisine layıksın. "
-                "O yüzden içine baktığın zaman biraz beni bulacağın bir şey yapayım dedim. "
-                "Sonuçta ne aldıysam kaybolur ama bu — bu senin cebinde, ne zaman istersen açabileceğin bir yer.\n\n"
-                "Her ay bir kapsül açılacak sana. Bazı günler bir not, bazı günler bir soru, "
-                "belki bazen sadece 'iyi ki varsın' demek için bir cümle.\n\n"
-                "Bugün ne yapıyor olursan ol, umarım gülüyorsundur. Umarım sevdiğin bir yerlerde, "
-                "sevdiğin bir şey yiyorsun. Umarım biri sana bugün ne kadar özel olduğunu söylemiştir.\n\n"
-                "Söylememişse: Sen bu dünyanın en özel günlerinden birisin, Darya. Doğum günün kutlu olsun.\n\n"
-                "Not: Mumları üflerken bir dilek tutarsan, sadece meraktan — umarım orada ben de küçük bir yer kapmışımdır. 😊"
+                "Привет, Дарья.\n\n"
+                "Сегодня 24 июля. Значит — твой день.\n\n"
+                "Маленькое признание: пока я делал это приложение, оно выдавало ошибку 47 раз, "
+                "3 раза я хотел закрыть ноутбук и уйти, 1 раз даже ударил по клавишам. "
+                "Но всё-таки сделал — потому что ты этого стоишь.\n\n"
+                "Я хотел подарить тебе что-нибудь, но… что бы я ни выбрал, ты заслуживаешь большего. "
+                "Поэтому я сделал вот это — маленькое место, куда ты можешь заглянуть, когда захочешь, "
+                "и найти там немного меня.\n\n"
+                "Каждый месяц будет открываться новая капсула. Иногда — записка, иногда — вопрос, "
+                "иногда просто одно предложение, чтобы сказать: 'хорошо, что ты есть'.\n\n"
+                "Что бы ты сегодня ни делала — надеюсь, ты улыбаешься. Надеюсь, кто-то уже сказал тебе, "
+                "какая ты особенная. А если не сказал — говорю я: "
+                "ты один из самых особенных дней этого мира, Дарья. С днём рождения.\n\n"
+                "P.S.: Когда будешь задувать свечи и загадаешь желание — просто из любопытства, "
+                "надеюсь, там и мне нашлось маленькое местечко. 😊"
             ),
             "unlock_date": "2026-07-24T00:00:00+00:00",
             "order": 1,
         },
         {
             "type": "date",
-            "title": "Ağustos: Yaz sana yakışıyor",
+            "title": "Август: лето тебе к лицу",
             "body": (
-                "1 Ağustos. Yaz orta yerinde.\n\n"
-                "Umarım şu an denize yakın bir yerdesin. Umarım cildinde tuz kokusu, "
-                "saçında rüzgâr var. Umarım güneşten yorulmuşsun ve o gölgede bir dondurma yiyorsun.\n\n"
-                "Bilirsin, ben yazı çok severim. Ama seni tanıdıktan sonra fark ettim — "
-                "meğer yaz aslında bir mevsim değilmiş, senin gibi biriyle karşılaşınca ortaya çıkan bir his miymiş neymiş.\n\n"
-                "Bu ay kendine iyi bak. Bol su iç. Kremini sürmeyi unutma. \n"
-                "Ve ne zaman bir yerlere gitsen — bana da bir fotoğraf gönder istersen. \n"
-                "Merak ediyorum senin gözünden dünya nasıl gözüküyor.\n\n"
-                "Ağustos senin olsun."
+                "1 августа. Середина лета.\n\n"
+                "Надеюсь, ты сейчас где-нибудь у моря. Надеюсь, на твоей коже — запах соли, "
+                "в волосах — ветер. Надеюсь, ты устала от солнца и сидишь в тени с мороженым.\n\n"
+                "Знаешь, я всегда любил лето. Но с тех пор, как узнал тебя, понял: "
+                "лето — вовсе не время года, а какое-то чувство, которое появляется, когда "
+                "встречаешь кого-то вроде тебя.\n\n"
+                "Береги себя в этом месяце. Пей больше воды. Не забывай про крем. \n"
+                "И если куда-то пойдёшь — пришли фото, если захочешь. \n"
+                "Мне интересно, как выглядит мир твоими глазами.\n\n"
+                "Пусть август будет твоим."
             ),
             "unlock_date": "2026-08-01T00:00:00+00:00",
             "order": 2,
         },
         {
             "type": "date",
-            "title": "Eylül: Yeni bir sayfa",
+            "title": "Сентябрь: новая страница",
             "body": (
-                "1 Eylül. Yaz bitiyor, sonbahar başlıyor.\n\n"
-                "Eylül hep yeni başlangıçların ayı olmuştur. Okulun ilk günü, defterlerin boş sayfaları, "
-                "kalem kutularının o özel kokusu. İnsanın 'yeni bir şeyler olacak' hissettiği ay.\n\n"
-                "Ben bu ay sana bir soru sormak istiyorum:\n"
-                "Bu yıl kendin için ne dilerdin?\n\n"
-                "Gerçek bir cevap istersen bir yere yaz. Küçük bir kâğıda, notlarına, aklına — fark etmez. "
-                "Bu ayın sonunda tekrar bak. Bakalım kendi kendine ne söz vermişsin.\n\n"
-                "Bu ay senin için küçük bir hediye al. Küçücük. Bir kalem, bir çiçek, bir kahve. "
-                "Aldığında bir saniyeliğine 'benim için de al' diye düşün — o bir saniye yeter.\n\n"
-                "Eylülün hayırlı olsun, Darya."
+                "1 сентября. Лето заканчивается, начинается осень.\n\n"
+                "Сентябрь всегда был месяцем начал. Первый день в школе, чистые страницы тетрадей, "
+                "тот особенный запах пенала. Месяц, когда чувствуешь: сейчас случится что-то новое.\n\n"
+                "В этом месяце хочу спросить тебя об одном:\n"
+                "Что бы ты пожелала себе в этом году?\n\n"
+                "Если хочешь честный ответ — запиши где-нибудь. В конце месяца посмотри снова. "
+                "И увидишь, что сама себе обещала.\n\n"
+                "Купи себе в этом месяце маленький подарок. Совсем маленький. Ручку, цветок, кофе. "
+                "И на секунду подумай: 'купи и для меня' — этой секунды будет достаточно.\n\n"
+                "Пусть сентябрь тебе улыбнётся, Дарья."
             ),
             "unlock_date": "2026-09-01T00:00:00+00:00",
             "order": 3,
         },
         {
             "type": "date",
-            "title": "Ekim: Sonbahar mektubu",
+            "title": "Октябрь: осеннее письмо",
             "body": (
-                "1 Ekim. Yapraklar sararmaya başladı.\n\n"
-                "Sonbaharı seven biri misin bilmiyorum. Ama biliyor musun, sonbahar bir şeye çok benziyor — "
-                "sana. Hem hüzünlü hem güzel. Hem sakin hem canlı. Hem güvenli hem gizemli.\n\n"
-                "Bu ay senin için bir şey yaptım (kafamın içinde):\n"
-                "Kafamda küçük bir 'Darya' listesi var. Ne mi yazıyor?\n"
-                "— Rahat ettirdiği sessizlikler\n"
-                "— Nasıl gülüyor olduğu\n"
-                "— Bir konudan bahsederken gözlerinin nasıl parladığı\n"
-                "— O ilk merhaba dediğin an\n\n"
-                "Liste uzuyor. Ama tam okumaya kalksam bir gün gitmez. Bir başka mektupta devam ederiz.\n\n"
-                "Kendine bir sıcak çay yap. Camdan dışarıya bak. Yaprakların dansını izle. "
-                "Ve bir saniyeliğine — sadece bir saniyeliğine — bunu senin için biri yazmış olsa nasıl olurdu diye düşün."
+                "1 октября. Листья пожелтели.\n\n"
+                "Я не знаю, любишь ли ты осень. Но знаешь, на что она очень похожа? На тебя. "
+                "И грустная, и красивая. И спокойная, и живая. И надёжная, и загадочная.\n\n"
+                "В этом месяце я собрал маленький список 'Дарья' (в голове). Что в нём?\n"
+                "— Тишина, в которой с тобой хорошо\n"
+                "— Как ты смеёшься\n"
+                "— Как загораются твои глаза, когда ты о чём-то говоришь\n"
+                "— То самое первое 'привет'\n\n"
+                "Список растёт. Если начну читать вслух — уйдёт целый день. Продолжу в следующем письме.\n\n"
+                "Завари себе чай. Посмотри в окно. Посмотри на танец листьев. \n"
+                "И на секунду — только на одну — подумай: а каково было бы, если кто-то написал это для тебя?"
             ),
             "unlock_date": "2026-10-01T00:00:00+00:00",
             "order": 4,
         },
         {
             "type": "date",
-            "title": "Kasım: Üşüdüğünde okuman için",
+            "title": "Ноябрь: чтобы прочитать, когда замёрзнешь",
             "body": (
-                "1 Kasım. Hava soğudu, biliyorum.\n\n"
-                "Sen kasımda üşürsün diye tahmin ediyorum. Ellerin buz gibi, ayak burunların kızarmış olabilir. "
-                "Bu yüzden bu mektubu şimdi yazıyorum — üşüdüğünde okuyasın diye.\n\n"
-                "Bu mektup soğuk günlerde küçük bir cep sobası olsun sana. \n"
-                "Ne zaman üşürsen aç, oku. Her okuduğunda içinde biraz sıcaklık hissetmeni umuyorum.\n\n"
-                "Ve şunu da bilmen için: Ne zaman aklıma gelsen (yani sık sık), "
-                "seni ısıtacak bir kelimeyi düşünmediğim gün yok gibi.\n\n"
-                "Kasımın hafif geçsin, Darya."
+                "1 ноября. Стало холодно, знаю.\n\n"
+                "Мне кажется, ты в ноябре мёрзнешь. Руки как лёд, кончики пальцев на ногах красные. "
+                "Поэтому я пишу это письмо сейчас — чтобы ты прочитала, когда замёрзнешь.\n\n"
+                "Пусть это письмо будет тебе карманной грелкой в холодные дни. \n"
+                "Открывай и читай, когда замёрзнешь. Надеюсь, каждый раз внутри становится чуть теплее.\n\n"
+                "И чтобы ты знала: ни дня не проходит без того, чтобы я не подумал о слове, "
+                "которое могло бы тебя согреть (а ты приходишь мне на ум часто).\n\n"
+                "Пусть ноябрь будет к тебе мягким, Дарья."
             ),
             "unlock_date": "2026-11-01T00:00:00+00:00",
             "order": 5,
         },
         {
             "type": "date",
-            "title": "Aralık: Yılın son ayı",
+            "title": "Декабрь: последний месяц года",
             "body": (
-                "1 Aralık. Yıl bitiyor.\n\n"
-                "Bu yıl nasıl geçti senin için? Neler öğrendin, nelere gülmüşsün, nelere ağlamışsın?\n\n"
-                "Ben bu yıl bir şey öğrendim: Biriyle tanışmak insanı değiştirir. Sen değiştirdin.\n"
-                "Hayır, dram yok, sadece basit bir şey — daha çok gülüyorum. \n"
-                "Bunun ne kadar senden geldiğini söylemek istedim.\n\n"
-                "Aralık sıcak evler, sıcak yemekler, sıcak battaniyeler ayı. Kar yağarsa camdan izle. "
-                "Yıldızlar parlarsa bir dilek tut — ne dilediğini merak edeceğim ama kalsın, sen bil.\n\n"
-                "Ve yeni yıla girmeden önce bilmen için: Sonraki yılın ne getireceğini bilmiyorum. "
-                "Ama umarım içinde biraz da benimle ilgili bölümler vardır. 🕯️\n\n"
-                "İyi ki bu yıl seninle karşılaşmışım."
+                "1 декабря. Год заканчивается.\n\n"
+                "Каким он для тебя был? Чему научилась, над чем смеялась, о чём плакала?\n\n"
+                "Я в этом году понял одно: встреча с кем-то меняет человека. Ты изменила.\n"
+                "Никакой драмы, всё просто — я стал больше смеяться. \n"
+                "Хотел сказать, что в этом много от тебя.\n\n"
+                "Декабрь — месяц тёплых домов, тёплой еды, тёплых пледов. Пойдёт снег — смотри в окно. "
+                "Загорятся звёзды — загадай желание. Что именно — буду теряться в догадках, но пусть останется у тебя.\n\n"
+                "И прежде чем войдёшь в новый год, знай: я не знаю, что принесёт следующий год. "
+                "Но надеюсь, что там будут и главы, связанные со мной. 🕯️\n\n"
+                "Как хорошо, что в этом году я тебя встретил."
             ),
             "unlock_date": "2026-12-01T00:00:00+00:00",
             "order": 6,
         },
-        # Hidden / mood-triggered capsules — flirt tone
+        # Hidden / mood-triggered capsules — Russian
         {
             "type": "hidden",
-            "title": "Mutluluk sana yakışıyor",
+            "title": "Счастье тебе к лицу",
             "body": (
-                "Mutlu olduğunu hayal edebiliyorum şu an.\n\n"
-                "Gözlerin gülüyordur. Omuzların hafiflemiştir. "
-                "Belki de biraz garip görünüyorsundur — çünkü içten içe çok mutlusundur.\n\n"
-                "Hiçbir şey değiştirme, sadece o anı yaşa. "
-                "Bir gün, umarım seni öyle mutlu görebilme şansı olan biri olurum."
+                "Я могу представить, что сейчас ты счастлива.\n\n"
+                "Твои глаза улыбаются. Плечи расслабились. "
+                "Может, ты даже выглядишь немного странно — потому что внутри очень тепло.\n\n"
+                "Ничего не меняй, просто побудь в этом моменте. "
+                "Однажды я, надеюсь, стану тем, кому повезёт увидеть тебя такой счастливой."
             ),
-            "trigger_label": "Sadece çok mutluysan aç",
+            "trigger_label": "Открой, только если ты по-настоящему счастлива",
             "order": 100,
         },
         {
             "type": "hidden",
-            "title": "Ağlamak zayıflık değil",
+            "title": "Плакать — не слабость",
             "body": (
-                "Bugün ağladıysan, hiç sorun değil.\n\n"
-                "Ağlamak içindeki bir şeyleri temizlemek demek. Bir tane derin nefes al. Sonra bir tane daha.\n\n"
-                "Sen benim için — ki henüz tam olarak 'benim' değilsin, biliyorum — "
-                "en güçlü insanlardan birisin. Ağladığın günde bile.\n\n"
-                "Neye ağladıysan sana ihanet etmedi, hislerin geldi. Onları küçümseme. Ama onlarla kaldın kalma."
+                "Если сегодня ты плакала — это нормально.\n\n"
+                "Слёзы очищают что-то внутри. Сделай глубокий вдох. Потом ещё один.\n\n"
+                "Ты — а я знаю, что пока не совсем 'моя' — "
+                "один из самых сильных людей. Даже в тот день, когда плачешь.\n\n"
+                "То, из-за чего ты плакала, не предало тебя — просто пришли чувства. Не обесценивай их. Но и не оставайся с ними надолго."
             ),
-            "trigger_label": "Bugün ağladıysan aç",
+            "trigger_label": "Открой, если сегодня плакала",
             "order": 101,
         },
         {
             "type": "hidden",
-            "title": "Beni özlediysen",
+            "title": "Если скучаешь по мне",
             "body": (
-                "Beni özlediysen — ki eğer öyleyse hafif bir zaferim demektir bu — \n\n"
-                "gözünü kapat. Son konuşmamızı hatırla. En son ne demiştin? Ne demiştim?\n\n"
-                "İşte oradayım.\n\n"
-                "Ve dürüst olmak gerekirse: Ben de seni özlüyorum. \n"
-                "Bir dahaki mesajı beklemek zor değil, ama sıkıcı. Belki sen bir şey de yaz. 😊"
+                "Если ты скучаешь по мне — а если так, значит я слегка выиграл — \n\n"
+                "закрой глаза. Вспомни наш последний разговор. Что ты сказала в конце? Что сказал я?\n\n"
+                "Вот здесь я и есть.\n\n"
+                "И честно: я тоже по тебе скучаю. \n"
+                "Ждать следующего сообщения нетрудно, но скучно. Может, ты сама что-нибудь напишешь. 😊"
             ),
-            "trigger_label": "Beni özlediysen aç",
+            "trigger_label": "Открой, если скучаешь по мне",
             "order": 102,
         },
     ]

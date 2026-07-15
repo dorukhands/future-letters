@@ -15,7 +15,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { colors, fonts } from "@/src/theme";
 import { listCapsules, type Capsule } from "@/src/api";
 import { useLang } from "@/src/i18n";
-import LanguageToggle from "@/src/components/LanguageToggle";
 
 function useDateFmt() {
   const { t } = useLang();
@@ -111,10 +110,6 @@ export default function Timeline() {
         }
       >
         <View style={styles.header} testID="timeline-header">
-          <View style={styles.headerTop}>
-            <View />
-            <LanguageToggle />
-          </View>
           <Text style={styles.brandSmall}>D</Text>
           <Text style={styles.title}>{t.appTitle}</Text>
           <Text style={styles.subtitle}>{t.appSubtitle}</Text>
