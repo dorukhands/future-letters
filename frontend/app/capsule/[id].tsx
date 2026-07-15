@@ -17,15 +17,15 @@ import MemoryQuiz from "@/src/components/MemoryQuiz";
 import VideoPlayer from "@/src/components/VideoPlayer";
 import Confetti from "@/src/components/Confetti";
 import { playCelebration, resetCelebration } from "@/src/utils/celebration-sound";
+import { useLang } from "@/src/i18n";
 
-const MONTHS_EN = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-];
-function fmtDate(iso?: string | null) {
-  if (!iso) return "";
-  const d = new Date(iso);
-  return `${MONTHS_EN[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+function useDateFmtDetail() {
+  const { t } = useLang();
+  return (iso?: string | null) => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    return t.dateFmt(d.getUTCDate(), t.months[d.getUTCMonth()], d.getUTCFullYear());
+  };
 }
 
 function isBirthdayCapsule(c: CapsuleFull | null): boolean {
@@ -42,6 +42,8 @@ function isBirthdayCapsule(c: CapsuleFull | null): boolean {
 export default function CapsuleDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const { t } = useLang();
+  const fmtDate = useDateFmtDetail();
   const [capsule, setCapsule] = useState<CapsuleFull | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -63,7 +65,7 @@ export default function CapsuleDetail() {
             }
           }
         } catch (e: any) {
-          if (mounted) setError(e?.message || "Something went wrong");
+          if (mounted) setError(e?.message || t.notTimeYetMsg);
         } finally {
           if (mounted) setLoading(false);
         }
@@ -84,7 +86,7 @@ export default function CapsuleDetail() {
           style={styles.backBtn}
           hitSlop={12}
         >
-          <Text style={styles.backText}>← Back</Text>
+          <Text style={styles.backText}>← {t.back}</Text>
         </Pressable>
         <Text style={styles.brandTiny}>D</Text>
       </View>
@@ -99,7 +101,7 @@ export default function CapsuleDetail() {
         {error && (
           <View style={styles.errorBox} testID="capsule-error">
             <Text style={styles.lockIcon}>🔒</Text>
-            <Text style={styles.errorTitle}>Not yet</Text>
+            <Text style={styles.errorTitle}>{t.notTimeYet}</Text>
             <Text style={styles.errorBody}>{error}</Text>
           </View>
         )}
@@ -129,7 +131,7 @@ export default function CapsuleDetail() {
             {capsule.mini_game_type === "memory-quiz" && <MemoryQuiz />}
 
             <View style={styles.signOff}>
-              <Text style={styles.signText}>— Someone who loves you</Text>
+              <Text style={styles.signText}>{t.signOff}</Text>
             </View>
           </View>
         )}

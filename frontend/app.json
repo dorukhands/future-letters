@@ -1,7 +1,7 @@
 {
   "expo": {
-      "name": "Time I Left For You",
-      "slug": "time-i-left-for-you",
+    "name": "Time I Left For You",
+    "slug": "time-i-left-for-you",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -9,14 +9,16 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.emergent.futureletters.axbs9c"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#000"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.emergent.futureletters.axbs9c"
     },
     "web": {
       "bundler": "metro",

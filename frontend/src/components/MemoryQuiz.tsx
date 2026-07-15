@@ -1,42 +1,32 @@
-// Memory Quiz mini-game — playful "do you remember?" multiple choice
+// Memory Quiz mini-game — bilingual (questions come from i18n)
 import { useState } from "react";
 import { View, Text, StyleSheet, Pressable } from "react-native";
 import { colors, fonts } from "@/src/theme";
-
-const QUESTIONS = [
-  {
-    q: "What did we drink the first time we sat down together?",
-    options: ["Cappuccino", "Turkish coffee", "I don't remember, but it didn't matter"],
-    correct: 2,
-  },
-  {
-    q: "When I told you 'I love you' for the first time, what were we doing?",
-    options: ["Walking", "Watching a movie", "Not saying anything, just looking at each other"],
-    correct: 2,
-  },
-  {
-    q: "What's the right answer?",
-    options: ["Loved", "Loved a lot", "Loved more than I could ever describe"],
-    correct: 2,
-  },
-];
+import { useLang } from "@/src/i18n";
 
 export default function MemoryQuiz() {
+  const { t } = useLang();
+  const questions = [
+    { q: t.q1, options: t.q1a, correct: 2 },
+    { q: t.q2, options: t.q2a, correct: 2 },
+    { q: t.q3, options: t.q3a, correct: 2 },
+  ];
+
   const [step, setStep] = useState(0);
   const [chosen, setChosen] = useState<number | null>(null);
   const [score, setScore] = useState(0);
 
-  if (step >= QUESTIONS.length) {
+  if (step >= questions.length) {
     return (
       <View style={styles.box} testID="memory-quiz-done">
-        <Text style={styles.label}>Mini Game — Memory</Text>
-        <Text style={styles.body}>Score: {score} / {QUESTIONS.length}</Text>
-        <Text style={styles.bodyDim}>Honestly, every answer was right. I remembered all of it too.</Text>
+        <Text style={styles.label}>{t.memoryQuizTitle}</Text>
+        <Text style={styles.body}>{t.memoryQuizDone}: {score} / {questions.length}</Text>
+        <Text style={styles.bodyDim}>{t.memoryQuizEnd}</Text>
       </View>
     );
   }
 
-  const q = QUESTIONS[step];
+  const q = questions[step];
 
   const pick = (i: number) => {
     if (chosen !== null) return;
@@ -50,7 +40,7 @@ export default function MemoryQuiz() {
 
   return (
     <View style={styles.box} testID="memory-quiz">
-      <Text style={styles.label}>Mini Game — Memory ({step + 1}/{QUESTIONS.length})</Text>
+      <Text style={styles.label}>{t.memoryQuizTitle} ({step + 1}/{questions.length})</Text>
       <Text style={styles.body}>{q.q}</Text>
       <View style={styles.options}>
         {q.options.map((opt, i) => {

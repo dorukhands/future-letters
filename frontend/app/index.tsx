@@ -1,12 +1,15 @@
-// Splash / Welcome — cinematic intro
+// Splash / Welcome — bilingual
 import { useEffect, useRef } from "react";
 import { View, Text, StyleSheet, Pressable, Animated, Easing } from "react-native";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { colors, fonts } from "@/src/theme";
+import { useLang } from "@/src/i18n";
+import LanguageToggle from "@/src/components/LanguageToggle";
 
 export default function Index() {
   const router = useRouter();
+  const { t } = useLang();
   const logoAnim = useRef(new Animated.Value(0)).current;
   const line1 = useRef(new Animated.Value(0)).current;
   const line2 = useRef(new Animated.Value(0)).current;
@@ -33,6 +36,10 @@ export default function Index() {
 
   return (
     <SafeAreaView style={styles.root} edges={["top", "bottom"]}>
+      <View style={styles.topRight}>
+        <LanguageToggle />
+      </View>
+
       <View style={styles.center}>
         <Animated.View style={{ opacity: logoAnim, transform: [{ scale: breathe }] }}>
           <View style={styles.logoCircle}>
@@ -42,13 +49,13 @@ export default function Index() {
 
         <View style={styles.textWrap}>
           <Animated.Text style={[styles.line, { opacity: line1 }]} testID="greeting-line-1">
-            Hello Darya.
+            {t.hello}
           </Animated.Text>
           <Animated.Text style={[styles.line, { opacity: line2 }]} testID="greeting-line-2">
-            I built this for your birthday.
+            {t.builtFor}
           </Animated.Text>
           <Animated.Text style={[styles.lineDim, { opacity: line3 }]} testID="greeting-line-3">
-            But honestly, more than a gift,{"\n"}these are little pieces I left for the future.
+            {t.littlePieces}
           </Animated.Text>
         </View>
 
@@ -58,7 +65,7 @@ export default function Index() {
             onPress={() => router.push("/timeline")}
             style={({ pressed }) => [styles.btn, pressed && styles.btnPressed]}
           >
-            <Text style={styles.btnText}>Open the Time Capsule</Text>
+            <Text style={styles.btnText}>{t.openCapsule}</Text>
           </Pressable>
         </Animated.View>
       </View>
@@ -68,6 +75,7 @@ export default function Index() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
+  topRight: { position: "absolute", top: 60, right: 20, zIndex: 10 },
   center: { flex: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 32, gap: 32 },
   logoCircle: {
     width: 110,

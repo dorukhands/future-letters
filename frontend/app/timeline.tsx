@@ -14,37 +14,39 @@ import { useRouter, useFocusEffect } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { colors, fonts } from "@/src/theme";
 import { listCapsules, type Capsule } from "@/src/api";
+import { useLang } from "@/src/i18n";
+import LanguageToggle from "@/src/components/LanguageToggle";
 
-const MONTHS_EN = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-];
-
-function fmtDate(iso?: string | null) {
-  if (!iso) return "";
-  try {
-    const d = new Date(iso);
-    return `${MONTHS_EN[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
-  } catch {
-    return iso;
-  }
-}
-
-function countdown(iso?: string | null) {
-  if (!iso) return "";
-  const target = new Date(iso).getTime();
-  const now = Date.now();
-  const ms = target - now;
-  if (ms <= 0) return "Unlocked";
-  const days = Math.floor(ms / 86400000);
-  const hours = Math.floor((ms % 86400000) / 3600000);
-  if (days >= 1) return `${days}d ${hours}h`;
-  const mins = Math.floor((ms % 3600000) / 60000);
-  return `${hours}h ${mins}m`;
+function useDateFmt() {
+  const { t } = useLang();
+  const fmtDate = (iso?: string | null) => {
+    if (!iso) return "";
+    try {
+      const d = new Date(iso);
+      return t.dateFmt(d.getUTCDate(), t.months[d.getUTCMonth()], d.getUTCFullYear());
+    } catch {
+      return iso;
+    }
+  };
+  const countdown = (iso?: string | null) => {
+    if (!iso) return "";
+    const target = new Date(iso).getTime();
+    const now = Date.now();
+    const ms = target - now;
+    if (ms <= 0) return t.unlocked;
+    const days = Math.floor(ms / 86400000);
+    const hours = Math.floor((ms % 86400000) / 3600000);
+    if (days >= 1) return `${days}${t.dayShort} ${hours}${t.hourShort}`;
+    const mins = Math.floor((ms % 3600000) / 60000);
+    return `${hours}${t.hourShort} ${mins}${t.minuteShort}`;
+  };
+  return { fmtDate, countdown };
 }
 
 export default function Timeline() {
   const router = useRouter();
+  const { t } = useLang();
+  const { fmtDate, countdown } = useDateFmt();
   const [capsules, setCapsules] = useState<Capsule[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -58,7 +60,7 @@ export default function Timeline() {
       const data = await listCapsules();
       setCapsules(data);
     } catch (e: any) {
-      setError(e?.message || "Hata");
+      setError(e?.message || t.loadError);
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -109,9 +111,13 @@ export default function Timeline() {
         }
       >
         <View style={styles.header} testID="timeline-header">
+          <View style={styles.headerTop}>
+            <View />
+            <LanguageToggle />
+          </View>
           <Text style={styles.brandSmall}>D</Text>
-          <Text style={styles.title}>Time I Left For You</Text>
-          <Text style={styles.subtitle}>Little pieces left for the future.</Text>
+          <Text style={styles.title}>{t.appTitle}</Text>
+          <Text style={styles.subtitle}>{t.appSubtitle}</Text>
         </View>
 
         {loading && (
@@ -128,7 +134,7 @@ export default function Timeline() {
 
         {!loading && date.length > 0 && (
           <View style={styles.timelineSection}>
-            <Text style={styles.sectionLabel}>Timeline</Text>
+            <Text style={styles.sectionLabel}>{t.timeline}</Text>
             <View style={styles.timeline}>
               {date.map((c, idx) => (
                 <Animated.View
@@ -175,7 +181,7 @@ export default function Timeline() {
                       style={[styles.cardTitle, !c.is_unlocked && styles.cardTitleLocked]}
                       numberOfLines={2}
                     >
-                      {c.is_unlocked ? c.title : "Not yet"}
+                      {c.is_unlocked ? c.title : t.notYet}
                     </Text>
                     {!c.is_unlocked && (
                       <Text style={styles.countdown} testID={`countdown-${c.id}`}>
@@ -194,8 +200,8 @@ export default function Timeline() {
 
         {!loading && hidden.length > 0 && (
           <View style={styles.hiddenSection} testID="hidden-section">
-            <Text style={styles.sectionLabel}>Hidden Letters</Text>
-            <Text style={styles.sectionHint}>Not dates — feelings. Open only when it feels right.</Text>
+            <Text style={styles.sectionLabel}>{t.hiddenLetters}</Text>
+            <Text style={styles.sectionHint}>{t.hiddenHint}</Text>
             <View style={styles.hiddenList}>
               {hidden.map((c) => (
                 <Pressable
@@ -216,7 +222,7 @@ export default function Timeline() {
         )}
 
         <View style={styles.footer}>
-          <Text style={styles.footerText}>For Darya. Always.</Text>
+          <Text style={styles.footerText}>{t.footer}</Text>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -227,6 +233,7 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
   scroll: { paddingHorizontal: 24, paddingBottom: 80 },
   header: { alignItems: "center", marginTop: 24, marginBottom: 36, gap: 8 },
+  headerTop: { position: "absolute", top: -8, right: 0, zIndex: 5 },
   brandSmall: { color: colors.gold, fontFamily: fonts.serif, fontSize: 36, lineHeight: 40 },
   title: { color: colors.text, fontFamily: fonts.serif, fontSize: 22, letterSpacing: 0.6 },
   subtitle: { color: colors.textDim, fontFamily: fonts.serif, fontStyle: "italic", fontSize: 14 },

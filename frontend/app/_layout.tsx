@@ -5,6 +5,7 @@ import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { useIconFonts } from "@/src/hooks/use-icon-fonts";
+import { LanguageProvider } from "@/src/i18n";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -22,13 +23,15 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <StatusBar style="light" />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: "#050505" },
-          animation: "fade",
-        }}
-      />
+      <LanguageProvider>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: "#050505" },
+            animation: "fade",
+          }}
+        />
+      </LanguageProvider>
     </SafeAreaProvider>
   );
 }
