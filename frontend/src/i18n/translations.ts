@@ -34,7 +34,7 @@ export const translations = {
     back: "Geri",
     notTimeYet: "Zamanı gelmedi",
     notTimeYetMsg: "Bu kapsülün zamanı henüz gelmedi",
-    signOff: "— Seni seven biri",
+    signOff: "— Seni düşünen biri",
 
     // Love Meter
     loveMeterTitle: "Mini Oyun — Sevgi Ölçer",
@@ -92,7 +92,7 @@ export const translations = {
     back: "Назад",
     notTimeYet: "Ещё не время",
     notTimeYetMsg: "Время этой капсулы ещё не пришло",
-    signOff: "— Тот, кто тебя любит",
+    signOff: "— Тот, кто о тебе думает",
 
     // Love Meter
     loveMeterTitle: "Мини-игра — Измеритель любви",

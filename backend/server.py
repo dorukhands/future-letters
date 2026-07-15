@@ -217,40 +217,42 @@ async def admin_seed(authorization: Optional[str] = Header(None)):
 async def _seed_defaults():
     """Initial capsules — boyfriend can edit through admin."""
     defaults = [
-        # Date capsules — only notes, no games/videos
+        # Date capsules — flirt tone, not committed relationship
         {
             "type": "date",
-            "title": "🎂 Doğum Günün Kutlu Olsun Bebeğim",
+            "title": "🎂 Doğum günün kutlu olsun Darya",
             "body": (
-                "Merhaba doğum günü kızı 🎉\n\n"
-                "Bugün 24 Temmuz. Yani senin günün. Yani dünyanın en güzel gününün başladığı gün.\n\n"
-                "Küçük bir itiraf: Bu uygulamayı yaparken 47 kere hata verdi, 3 kere bilgisayarı kapatıp \n"
-                "gitmek istedim, 1 kere de tuşlara vurdum. Ama sonunda başardım — çünkü sen buna değersin.\n\n"
-                "Şimdi ciddi olalım biraz:\n"
-                "Seninle tanıştığım andan beri hayatım bir öncesi bir de sonrası diye ikiye bölündü. "
-                "Öncesi kısımda bir çocuk vardı ki hayatı tarif edemezdi. Sonrasında ise senin gülüşünü "
-                "gördüğünde 'işte' diyen biri var.\n\n"
-                "Bugün bir dilek tut ve mumları üfle. Sonra da benim adıma bir dilek daha tut — \n"
-                "benim tek dileğim zaten senin dileklerin gerçek olsun.\n\n"
-                "Doğum günün kutlu olsun aşkım. Seni hayatımdaki en büyük şans olarak sayıyorum. "
-                "(İkinciyse, üniversiteyi geçmemdi ama ondan çok daha önemlisin sen 😄)\n\n"
-                "Seni seviyorum. Çok. Fazla. Hâlâ."
+                "Merhaba Darya.\n\n"
+                "Bugün 24 Temmuz. Yani senin günün.\n\n"
+                "Küçük bir itiraf: Bu uygulamayı yaparken 47 kere hata verdi, 3 kere bilgisayarı "
+                "kapatıp gitmek istedim, 1 kere de tuşlara vurdum. Ama sonunda başardım — "
+                "çünkü sen buna değersin.\n\n"
+                "Sana bir hediye almak istedim ama şey, sana ne alsam sen zaten daha iyisine layıksın. "
+                "O yüzden içine baktığın zaman biraz beni bulacağın bir şey yapayım dedim. "
+                "Sonuçta ne aldıysam kaybolur ama bu — bu senin cebinde, ne zaman istersen açabileceğin bir yer.\n\n"
+                "Her ay bir kapsül açılacak sana. Bazı günler bir not, bazı günler bir soru, "
+                "belki bazen sadece 'iyi ki varsın' demek için bir cümle.\n\n"
+                "Bugün ne yapıyor olursan ol, umarım gülüyorsundur. Umarım sevdiğin bir yerlerde, "
+                "sevdiğin bir şey yiyorsun. Umarım biri sana bugün ne kadar özel olduğunu söylemiştir.\n\n"
+                "Söylememişse: Sen bu dünyanın en özel günlerinden birisin, Darya. Doğum günün kutlu olsun.\n\n"
+                "Not: Mumları üflerken bir dilek tutarsan, sadece meraktan — umarım orada ben de küçük bir yer kapmışımdır. 😊"
             ),
             "unlock_date": "2026-07-24T00:00:00+00:00",
             "order": 1,
         },
         {
             "type": "date",
-            "title": "Ağustos: Yaz sana yakıştı",
+            "title": "Ağustos: Yaz sana yakışıyor",
             "body": (
                 "1 Ağustos. Yaz orta yerinde.\n\n"
-                "Umarım şu an denize yakın bir yerdesin. Umarım cildinde tuz kokusu, saçında rüzgâr var. "
-                "Umarım güneşten yorulmuş, gölgeye kaçmışsın ve o gölgede bir dondurma yiyorsun.\n\n"
-                "Bilirsin, ben yazı çok severim. Ama seninle geçirdiğim ilk yazdan sonra 'yaz' kelimesi "
-                "artık benim için bir mevsim değil — senin adının başka bir söylenişi.\n\n"
-                "Bu ay kendine iyi bak. Bol su iç. Kremini sürmeyi unutma. Ve arada bir gökyüzüne bak — "
-                "orada bir yerlerde ben de aynı gökyüzüne bakıyor olacağım.\n\n"
-                "Uzaklardan da olsa, hep yanındayım."
+                "Umarım şu an denize yakın bir yerdesin. Umarım cildinde tuz kokusu, "
+                "saçında rüzgâr var. Umarım güneşten yorulmuşsun ve o gölgede bir dondurma yiyorsun.\n\n"
+                "Bilirsin, ben yazı çok severim. Ama seni tanıdıktan sonra fark ettim — "
+                "meğer yaz aslında bir mevsim değilmiş, senin gibi biriyle karşılaşınca ortaya çıkan bir his miymiş neymiş.\n\n"
+                "Bu ay kendine iyi bak. Bol su iç. Kremini sürmeyi unutma. \n"
+                "Ve ne zaman bir yerlere gitsen — bana da bir fotoğraf gönder istersen. \n"
+                "Merak ediyorum senin gözünden dünya nasıl gözüküyor.\n\n"
+                "Ağustos senin olsun."
             ),
             "unlock_date": "2026-08-01T00:00:00+00:00",
             "order": 2,
@@ -260,31 +262,35 @@ async def _seed_defaults():
             "title": "Eylül: Yeni bir sayfa",
             "body": (
                 "1 Eylül. Yaz bitiyor, sonbahar başlıyor.\n\n"
-                "Eylül hep yeni başlangıçların ayı olmuştur benim için. Okulun ilk günü, defterlerin "
-                "boş sayfaları, kalem kutularının o özel kokusu.\n\n"
-                "Bu ay senin için de yeni bir sayfa açılsın istiyorum. Neyi bırakmak istiyorsan bırak. "
-                "Hangi cesarete ihtiyacın varsa al. Ne dilersen dile.\n\n"
-                "Ve unutma: Ne yaparsan yap, ne kadar zor gelirse gelsin, senin arkanda hep bir ben olacak. "
-                "Sessizce, gürültüsüzce, ama her zaman.\n\n"
-                "Bugün kendine küçük bir hediye al. Küçücük. Bir kalem, bir çiçek, bir kahve. "
-                "Benim için al onu. Söz veriyorum: Sen aldığında, sanki ben almışım gibi mutlu olacağım."
+                "Eylül hep yeni başlangıçların ayı olmuştur. Okulun ilk günü, defterlerin boş sayfaları, "
+                "kalem kutularının o özel kokusu. İnsanın 'yeni bir şeyler olacak' hissettiği ay.\n\n"
+                "Ben bu ay sana bir soru sormak istiyorum:\n"
+                "Bu yıl kendin için ne dilerdin?\n\n"
+                "Gerçek bir cevap istersen bir yere yaz. Küçük bir kâğıda, notlarına, aklına — fark etmez. "
+                "Bu ayın sonunda tekrar bak. Bakalım kendi kendine ne söz vermişsin.\n\n"
+                "Bu ay senin için küçük bir hediye al. Küçücük. Bir kalem, bir çiçek, bir kahve. "
+                "Aldığında bir saniyeliğine 'benim için de al' diye düşün — o bir saniye yeter.\n\n"
+                "Eylülün hayırlı olsun, Darya."
             ),
             "unlock_date": "2026-09-01T00:00:00+00:00",
             "order": 3,
         },
         {
             "type": "date",
-            "title": "Ekim: Sonbaharın en güzel yanı",
+            "title": "Ekim: Sonbahar mektubu",
             "body": (
                 "1 Ekim. Yapraklar sararmaya başladı.\n\n"
-                "Sonbaharı seviyorum çünkü sonbahar da senin gibi — hem hüzünlü hem güzel, hem sakin "
-                "hem canlı. Yapraklar dökülürken bile bir şeylere umut olur.\n\n"
-                "Bu ay sana bir şey söylemek istiyorum: Sen benim için sadece 'sevdiğim insan' değilsin. "
-                "Sen benim en iyi arkadaşım, en sağlam limanım, en dürüst aynamsın. Ne zaman kendimi \n"
-                "kaybetsem, sende kendimi buluyorum.\n\n"
-                "Bir sıcak çay yap kendine. Camdan dışarıya bak. Yaprakların dansını izle. "
-                "Ve şunu bil: Şu an bir yerlerde, ben de aynı yaprakların düşüşünü izliyorum, seni düşünerek.\n\n"
-                "Sonbaharın en güzel yanı — bir sonraki bahara olan umut."
+                "Sonbaharı seven biri misin bilmiyorum. Ama biliyor musun, sonbahar bir şeye çok benziyor — "
+                "sana. Hem hüzünlü hem güzel. Hem sakin hem canlı. Hem güvenli hem gizemli.\n\n"
+                "Bu ay senin için bir şey yaptım (kafamın içinde):\n"
+                "Kafamda küçük bir 'Darya' listesi var. Ne mi yazıyor?\n"
+                "— Rahat ettirdiği sessizlikler\n"
+                "— Nasıl gülüyor olduğu\n"
+                "— Bir konudan bahsederken gözlerinin nasıl parladığı\n"
+                "— O ilk merhaba dediğin an\n\n"
+                "Liste uzuyor. Ama tam okumaya kalksam bir gün gitmez. Bir başka mektupta devam ederiz.\n\n"
+                "Kendine bir sıcak çay yap. Camdan dışarıya bak. Yaprakların dansını izle. "
+                "Ve bir saniyeliğine — sadece bir saniyeliğine — bunu senin için biri yazmış olsa nasıl olurdu diye düşün."
             ),
             "unlock_date": "2026-10-01T00:00:00+00:00",
             "order": 4,
@@ -294,44 +300,45 @@ async def _seed_defaults():
             "title": "Kasım: Üşüdüğünde okuman için",
             "body": (
                 "1 Kasım. Hava soğudu, biliyorum.\n\n"
-                "Sen kasımda üşürsün. Ellerinin buz gibi olduğunu, ayaklarının burun uçlarının kızardığını "
-                "biliyorum. Bu yüzden bu mektubu şimdi yazıyorum — üşüdüğünde okuyasın diye.\n\n"
-                "Şu an gözünü bir saniye kapa. Derin bir nefes al. \n"
-                "Şimdi hayal et: Benim ellerim senin ellerinde. Senin ellerin ısındı. Kalbin de.\n\n"
-                "Bu mektup soğuk günlerde sıcak bir battaniye olsun sana. \n"
-                "Ne zaman üşürsen aç ve oku. Her okuduğunda içinde küçücük bir sıcaklık hisset.\n\n"
-                "Çünkü ben oradayım. Hep oradayım. Ve seni ısıtmak için buradayım."
+                "Sen kasımda üşürsün diye tahmin ediyorum. Ellerin buz gibi, ayak burunların kızarmış olabilir. "
+                "Bu yüzden bu mektubu şimdi yazıyorum — üşüdüğünde okuyasın diye.\n\n"
+                "Bu mektup soğuk günlerde küçük bir cep sobası olsun sana. \n"
+                "Ne zaman üşürsen aç, oku. Her okuduğunda içinde biraz sıcaklık hissetmeni umuyorum.\n\n"
+                "Ve şunu da bilmen için: Ne zaman aklıma gelsen (yani sık sık), "
+                "seni ısıtacak bir kelimeyi düşünmediğim gün yok gibi.\n\n"
+                "Kasımın hafif geçsin, Darya."
             ),
             "unlock_date": "2026-11-01T00:00:00+00:00",
             "order": 5,
         },
         {
             "type": "date",
-            "title": "Aralık: Yılın son ayı, en güzeli",
+            "title": "Aralık: Yılın son ayı",
             "body": (
-                "1 Aralık. Yıl bitiyor, yeni bir yıl yaklaşıyor.\n\n"
-                "Bu yıl neler yaşadın? Neler öğrendin? Nelere gülmüşsün, nelere ağlamışsın?\n\n"
-                "Ben senin adına bir liste yaptım:\n"
-                "— Sen bu yıl daha güçlü oldun (kendini hâlâ görmesen de).\n"
-                "— Sen bu yıl daha güzel oldun (bu mümkün değil sanmıştım ama oldu).\n"
-                "— Sen bu yıl daha çok sevildin (benim tarafımdan, hem de nasıl).\n\n"
+                "1 Aralık. Yıl bitiyor.\n\n"
+                "Bu yıl nasıl geçti senin için? Neler öğrendin, nelere gülmüşsün, nelere ağlamışsın?\n\n"
+                "Ben bu yıl bir şey öğrendim: Biriyle tanışmak insanı değiştirir. Sen değiştirdin.\n"
+                "Hayır, dram yok, sadece basit bir şey — daha çok gülüyorum. \n"
+                "Bunun ne kadar senden geldiğini söylemek istedim.\n\n"
                 "Aralık sıcak evler, sıcak yemekler, sıcak battaniyeler ayı. Kar yağarsa camdan izle. "
-                "Yıldızlar parlarsa dilek tut. Ve yeni yıla girerken, bir şey bil:\n\n"
-                "Sonraki yıl da, ondan sonraki de, hep senin yanında olacak birileri var. "
-                "Ben, aramızdaki mesafe ne olursa olsun, hep onlardan biriyim.\n\n"
-                "Yılın son ayı en güzeli oldu — çünkü sen hâlâ buradasın. 🕯️"
+                "Yıldızlar parlarsa bir dilek tut — ne dilediğini merak edeceğim ama kalsın, sen bil.\n\n"
+                "Ve yeni yıla girmeden önce bilmen için: Sonraki yılın ne getireceğini bilmiyorum. "
+                "Ama umarım içinde biraz da benimle ilgili bölümler vardır. 🕯️\n\n"
+                "İyi ki bu yıl seninle karşılaşmışım."
             ),
             "unlock_date": "2026-12-01T00:00:00+00:00",
             "order": 6,
         },
-        # Hidden / mood-triggered capsules — Turkish
+        # Hidden / mood-triggered capsules — flirt tone
         {
             "type": "hidden",
             "title": "Mutluluk sana yakışıyor",
             "body": (
-                "Mutlu olduğunu hayal edebiliyorum şu an. "
-                "Gözlerin gülüyordur, omuzların hafiflemişt̆ir. "
-                "Hiçbir şey değiştirme, sadece o anı yaşa. Seni öyle çok seviyorum ki."
+                "Mutlu olduğunu hayal edebiliyorum şu an.\n\n"
+                "Gözlerin gülüyordur. Omuzların hafiflemiştir. "
+                "Belki de biraz garip görünüyorsundur — çünkü içten içe çok mutlusundur.\n\n"
+                "Hiçbir şey değiştirme, sadece o anı yaşa. "
+                "Bir gün, umarım seni öyle mutlu görebilme şansı olan biri olurum."
             ),
             "trigger_label": "Sadece çok mutluysan aç",
             "order": 100,
@@ -340,20 +347,24 @@ async def _seed_defaults():
             "type": "hidden",
             "title": "Ağlamak zayıflık değil",
             "body": (
-                "Bugün ağladıysan, hiç sorun değil. Ağlamak içindeki bir şeyleri temizlemek demek. "
-                "Bir tane derin nefes al. Sonra bir tane daha. "
-                "Sen benim için her zaman en güçlüsün, ağladığın günde bile."
+                "Bugün ağladıysan, hiç sorun değil.\n\n"
+                "Ağlamak içindeki bir şeyleri temizlemek demek. Bir tane derin nefes al. Sonra bir tane daha.\n\n"
+                "Sen benim için — ki henüz tam olarak 'benim' değilsin, biliyorum — "
+                "en güçlü insanlardan birisin. Ağladığın günde bile.\n\n"
+                "Neye ağladıysan sana ihanet etmedi, hislerin geldi. Onları küçümseme. Ama onlarla kaldın kalma."
             ),
             "trigger_label": "Bugün ağladıysan aç",
             "order": 101,
         },
         {
             "type": "hidden",
-            "title": "Ben buradayım",
+            "title": "Beni özlediysen",
             "body": (
-                "Beni özlediysen — ki muhtemelen şu an öyledir — gözünü kapat. "
-                "Şimdi avucunun içine bak. Hatırlıyor musun, parmaklarımız nasıl da geçerdi birbirine? "
-                "İşte ben oradayım. Hep oradayım."
+                "Beni özlediysen — ki eğer öyleyse hafif bir zaferim demektir bu — \n\n"
+                "gözünü kapat. Son konuşmamızı hatırla. En son ne demiştin? Ne demiştim?\n\n"
+                "İşte oradayım.\n\n"
+                "Ve dürüst olmak gerekirse: Ben de seni özlüyorum. \n"
+                "Bir dahaki mesajı beklemek zor değil, ama sıkıcı. Belki sen bir şey de yaz. 😊"
             ),
             "trigger_label": "Beni özlediysen aç",
             "order": 102,
