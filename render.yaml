@@ -12,7 +12,7 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
     envVars:
-      - key: mongodb+srv://dorukhandc51_db_user:SrBfNhayyGtPGxHF@dorukhan.ql42hd7.mongodb.net/?appName=dorukhan
+      - key: mongodb+srv://dorukhandc51_db_user:SrBfNhayyGtPGxHF@dorukhan.ql42hd7.mongodb.net/
         sync: false           # set manually from MongoDB Atlas
       - key: DB_NAME
         value: time_capsule_db
