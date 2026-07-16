@@ -15,6 +15,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { colors, fonts } from "@/src/theme";
 import { listCapsules, type Capsule } from "@/src/api";
 import { useLang } from "@/src/i18n";
+import PushPrompt from "@/src/components/PushPrompt";
 
 function useDateFmt() {
   const { t } = useLang();
@@ -114,6 +115,8 @@ export default function Timeline() {
           <Text style={styles.title}>{t.appTitle}</Text>
           <Text style={styles.subtitle}>{t.appSubtitle}</Text>
         </View>
+
+        <PushPrompt />
 
         {loading && (
           <View style={styles.loadingBox}>

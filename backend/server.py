@@ -8,11 +8,13 @@ from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
+import json
 from pathlib import Path
 from pydantic import BaseModel, Field
 from typing import List, Optional
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from pywebpush import webpush, WebPushException
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
@@ -24,6 +26,19 @@ db = client[os.environ["DB_NAME"]]
 
 # Admin shared secret (simple gate, this is a single-recipient gift app)
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "dariaforever")
+
+# Push notification config
+VAPID_PUBLIC_KEY = os.environ.get("VAPID_PUBLIC_KEY", "")
+VAPID_PRIVATE_KEY = os.environ.get("VAPID_PRIVATE_KEY", "")
+VAPID_CLAIMS_EMAIL = os.environ.get("VAPID_CLAIMS_EMAIL", "mailto:hello@example.com")
+CRON_SECRET = os.environ.get("CRON_SECRET", "change-me")
+
+# Logger — initialized early since some helpers below use it
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+)
+logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Sana Bıraktığım Zaman")
 api_router = APIRouter(prefix="/api")
@@ -213,6 +228,141 @@ async def admin_seed(authorization: Optional[str] = Header(None)):
     return {"ok": True, "seeded": True, "count": count}
 
 
+# ----- Push Notifications -----
+class PushKeys(BaseModel):
+    p256dh: str
+    auth: str
+
+
+class PushSubscription(BaseModel):
+    endpoint: str
+    keys: PushKeys
+    expirationTime: Optional[int] = None
+
+
+@api_router.get("/push/public-key")
+async def push_public_key():
+    """Client calls this to get the VAPID public key before subscribing."""
+    return {"key": VAPID_PUBLIC_KEY}
+
+
+@api_router.post("/push/subscribe")
+async def push_subscribe(sub: PushSubscription):
+    """Store push subscription so we can notify when a capsule unlocks."""
+    doc = {
+        "endpoint": sub.endpoint,
+        "keys": sub.keys.model_dump(),
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    # Upsert by endpoint (each device has a unique endpoint)
+    await db.push_subs.update_one(
+        {"endpoint": sub.endpoint},
+        {"$set": doc},
+        upsert=True,
+    )
+    return {"ok": True}
+
+
+async def _send_push(sub: dict, payload: dict) -> bool:
+    """Send a single web push. Returns True on success."""
+    try:
+        webpush(
+            subscription_info={
+                "endpoint": sub["endpoint"],
+                "keys": sub["keys"],
+            },
+            data=json.dumps(payload),
+            vapid_private_key=VAPID_PRIVATE_KEY,
+            vapid_claims={"sub": VAPID_CLAIMS_EMAIL},
+        )
+        return True
+    except WebPushException as e:
+        # 404/410 = subscription is gone (user uninstalled). Delete it.
+        status = getattr(e.response, "status_code", None) if e.response else None
+        if status in (404, 410):
+            await db.push_subs.delete_one({"endpoint": sub["endpoint"]})
+        logger.warning(f"Push failed for {sub['endpoint'][:60]}...: {e}")
+        return False
+    except Exception as e:
+        logger.warning(f"Push error: {e}")
+        return False
+
+
+@api_router.post("/push/check-and-notify")
+async def push_check_and_notify(x_cron_secret: Optional[str] = Header(None)):
+    """
+    Cron endpoint. Should be hit daily (e.g. 9 AM UTC).
+    Finds capsules unlocked in the last 24h that haven't been notified yet,
+    and sends a push to all subscribers for each.
+    """
+    if x_cron_secret != CRON_SECRET:
+        raise HTTPException(status_code=401, detail="bad secret")
+
+    now = datetime.now(timezone.utc)
+    since = now - timedelta(hours=24)
+
+    # Find newly-unlocked capsules that haven't been notified
+    docs = await db.capsules.find(
+        {
+            "type": "date",
+            "notified_at": {"$exists": False},
+        },
+        {"_id": 0},
+    ).to_list(1000)
+
+    unlocked_new = []
+    for c in docs:
+        iso = c.get("unlock_date")
+        if not iso:
+            continue
+        try:
+            d = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+        except Exception:
+            continue
+        # Only pick ones that unlocked in the last 24h
+        if since <= d <= now:
+            unlocked_new.append(c)
+
+    subs = await db.push_subs.find({}, {"_id": 0}).to_list(1000)
+
+    sent = 0
+    for c in unlocked_new:
+        payload = {
+            "title": "💌 Новая капсула открылась",
+            "body": c.get("title", ""),
+            "url": "/timeline",
+        }
+        for s in subs:
+            ok = await _send_push(s, payload)
+            if ok:
+                sent += 1
+        # Mark capsule as notified
+        await db.capsules.update_one(
+            {"id": c["id"]},
+            {"$set": {"notified_at": now.isoformat()}},
+        )
+
+    return {"ok": True, "unlocked_count": len(unlocked_new), "sent_count": sent, "subscribers": len(subs)}
+
+
+@api_router.post("/push/test")
+async def push_test(authorization: Optional[str] = Header(None)):
+    """Admin-only: send a test push to all subscribers."""
+    require_admin(authorization)
+    subs = await db.push_subs.find({}, {"_id": 0}).to_list(1000)
+    payload = {
+        "title": "🎉 Тест бильдирим",
+        "body": "Push notifications работают!",
+        "url": "/timeline",
+    }
+    sent = 0
+    for s in subs:
+        if await _send_push(s, payload):
+            sent += 1
+    return {"ok": True, "sent": sent, "subscribers": len(subs)}
+
+
+
 # ----- Seed -----
 async def _seed_defaults():
     """Initial capsules — boyfriend can edit through admin."""
@@ -393,12 +543,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-)
-logger = logging.getLogger(__name__)
 
 
 @app.on_event("shutdown")
