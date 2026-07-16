@@ -107,7 +107,8 @@ def _is_unlocked(c: dict) -> bool:
     try:
         d = datetime.fromisoformat(iso.replace("Z", "+00:00"))
     except Exception:
-        return True
+        # Invalid date → keep locked. Safer default: don't accidentally expose content.
+        return False
     return datetime.now(timezone.utc) >= d
 
 

@@ -314,9 +314,8 @@ function Editor({
           <Text style={styles.label}>Tür: {editing.type === "date" ? "Tarihli" : "Gizli (duygu tetiklemeli)"}</Text>
 
           {editing.type === "date" && (
-            <Field
-              testID="field-unlock-date"
-              label="Açılma tarihi (ISO, örn: 2026-12-01T00:00:00+00:00)"
+            <DateField
+              label="Açılma tarihi"
               value={editing.unlock_date || ""}
               onChange={(v) => setField("unlock_date", v)}
             />
@@ -385,6 +384,113 @@ function Field({
         autoCapitalize="none"
         autoCorrect={false}
       />
+    </View>
+  );
+}
+
+// Simple day/month/year inputs — no more ISO strings, no more typos
+function DateField({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  onChange: (iso: string) => void;
+}) {
+  // Parse current ISO into d/m/y (fallback to today + 30 days)
+  const initial = (() => {
+    try {
+      const d = new Date(value);
+      if (isNaN(d.getTime())) throw new Error();
+      return { d: d.getUTCDate(), m: d.getUTCMonth() + 1, y: d.getUTCFullYear() };
+    } catch {
+      const t = new Date();
+      t.setUTCDate(t.getUTCDate() + 30);
+      return { d: t.getUTCDate(), m: t.getUTCMonth() + 1, y: t.getUTCFullYear() };
+    }
+  })();
+
+  const [day, setDay] = useState(String(initial.d));
+  const [month, setMonth] = useState(String(initial.m));
+  const [year, setYear] = useState(String(initial.y));
+
+  const commit = (d: string, m: string, y: string) => {
+    const dd = Math.min(31, Math.max(1, Number(d) || 1));
+    const mm = Math.min(12, Math.max(1, Number(m) || 1));
+    const yy = Math.max(2020, Number(y) || 2026);
+    const iso = `${yy}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}T00:00:00+00:00`;
+    onChange(iso);
+  };
+
+  const humanPreview = (() => {
+    try {
+      const dd = Number(day), mm = Number(month), yy = Number(year);
+      const months = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+      if (mm < 1 || mm > 12) return "Geçersiz ay";
+      return `${dd} ${months[mm - 1]} ${yy}`;
+    } catch {
+      return "";
+    }
+  })();
+
+  return (
+    <View style={{ gap: 6 }}>
+      <Text style={styles.label}>{label}</Text>
+      <View style={{ flexDirection: "row", gap: 8 }}>
+        <View style={{ flex: 1 }}>
+          <TextInput
+            testID="field-day"
+            value={day}
+            onChangeText={(v) => {
+              const clean = v.replace(/[^0-9]/g, "").slice(0, 2);
+              setDay(clean);
+              commit(clean, month, year);
+            }}
+            placeholder="Gün"
+            placeholderTextColor={colors.textMuted}
+            keyboardType="number-pad"
+            maxLength={2}
+            style={[styles.input, { textAlign: "center" }]}
+          />
+          <Text style={styles.smallHint}>Gün (1-31)</Text>
+        </View>
+        <View style={{ flex: 1 }}>
+          <TextInput
+            testID="field-month"
+            value={month}
+            onChangeText={(v) => {
+              const clean = v.replace(/[^0-9]/g, "").slice(0, 2);
+              setMonth(clean);
+              commit(day, clean, year);
+            }}
+            placeholder="Ay"
+            placeholderTextColor={colors.textMuted}
+            keyboardType="number-pad"
+            maxLength={2}
+            style={[styles.input, { textAlign: "center" }]}
+          />
+          <Text style={styles.smallHint}>Ay (1-12)</Text>
+        </View>
+        <View style={{ flex: 1.3 }}>
+          <TextInput
+            testID="field-year"
+            value={year}
+            onChangeText={(v) => {
+              const clean = v.replace(/[^0-9]/g, "").slice(0, 4);
+              setYear(clean);
+              commit(day, month, clean);
+            }}
+            placeholder="Yıl"
+            placeholderTextColor={colors.textMuted}
+            keyboardType="number-pad"
+            maxLength={4}
+            style={[styles.input, { textAlign: "center" }]}
+          />
+          <Text style={styles.smallHint}>Yıl (örn 2026)</Text>
+        </View>
+      </View>
+      <Text style={styles.preview}>Önizleme: <Text style={{ color: colors.gold }}>{humanPreview}</Text></Text>
     </View>
   );
 }
@@ -471,6 +577,8 @@ const styles = StyleSheet.create({
   itemBtnText: { color: colors.text, fontSize: 13 },
 
   label: { color: colors.textDim, fontSize: 12, letterSpacing: 1 },
+  smallHint: { color: colors.textMuted, fontSize: 10, marginTop: 4, textAlign: "center" },
+  preview: { color: colors.textDim, fontSize: 13, marginTop: 4 },
   input: {
     backgroundColor: colors.surface,
     borderWidth: 1,

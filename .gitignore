@@ -88,3 +88,8 @@ frontend/.env
 # Expo web build output
 frontend/dist/
 frontend/.expo/
+.env.*
+*.env
+credentials.json
+*.key
+.credentials
