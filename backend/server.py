@@ -142,7 +142,7 @@ def require_admin(authorization: Optional[str]):
 # ----- Routes -----
 @api_router.get("/")
 async def root():
-    return {"message": "Time I Left For You"}
+    return {"message": "Дарья"}
 
 
 @api_router.get("/capsules", response_model=List[CapsulePublic])
