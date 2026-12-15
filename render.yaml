@@ -49,18 +49,4 @@ services:
         source: /*
         destination: /index.html
 
-  # ─── Daily Cron: push notification for newly-unlocked capsules ─
-  - type: cron
-    name: capsule-notify-cron
-    runtime: docker
-    plan: free
-    dockerfilePath: ./cron.Dockerfile
-    schedule: "0 6 * * *"   # 06:00 UTC daily = 09:00 Istanbul time
-    envVars:
-      - key: BACKEND_URL
-        fromService:
-          name: future-letters-backend
-          type: web
-          property: host
-      - key: CRON_SECRET
-        sync: false
+  
